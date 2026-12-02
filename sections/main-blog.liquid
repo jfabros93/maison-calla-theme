@@ -1,0 +1,72 @@
+{%- comment -%}
+  Main Blog Section - Journal/article grid
+{%- endcomment -%}
+
+<style>
+  .main-blog {
+    padding: var(--section-spacing) 0;
+  }
+  
+  .main-blog__header {
+    text-align: center;
+    margin-bottom: var(--spacing-10);
+  }
+  
+  .main-blog__title {
+    font-size: var(--font-size-h1);
+    font-weight: 600;
+    margin-bottom: var(--spacing-4);
+  }
+  
+  .main-blog__description {
+    font-size: 18px;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+</style>
+
+{%- paginate blog.articles by 12 -%}
+<div class="main-blog">
+  <div class="container">
+    <div class="main-blog__header">
+      <h1 class="main-blog__title">{{ blog.title | default: 'Journal' }}</h1>
+      {%- if section.settings.description != blank -%}
+        <p class="main-blog__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+    
+    {%- if blog.articles.size > 0 -%}
+      <div class="grid grid--3-col">
+        {%- for article in blog.articles -%}
+          {% render 'journal-card', article: article, index: forloop.index %}
+        {%- endfor -%}
+      </div>
+      
+      {%- if paginate.pages > 1 -%}
+        <div style="margin-top: var(--spacing-10);">
+          {% render 'pagination', paginate: paginate %}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div style="text-align: center; padding: var(--spacing-10);">
+        <p style="color: var(--color-text-muted); font-size: 18px;">No articles published yet.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Main Blog",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Insights on treatments, ingredients, and evidence-based skincare."
+    }
+  ]
+}
+{% endschema %}

@@ -678,7 +678,7 @@
         
         <div class="booking-summary__due-today">
           <span class="booking-summary__due-today-label">{{ section.settings.due_today_label | default: "Due today" }}</span>
-          <span class="booking-summary__due-today-amount">$0</span>
+          <span class="booking-summary__due-today-amount">{{ 0 | money }}</span>
         </div>
         
         <div class="booking-summary__due-visit">
@@ -687,16 +687,16 @@
             <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <span class="booking-summary__due-visit-label">{{ section.settings.due_visit_label | default: "Due at visit" }} (Dec 4)</span>
-          <span class="booking-summary__due-visit-amount">$0</span>
+          <span class="booking-summary__due-visit-amount">{{ 0 | money }}</span>
         </div>
         
-        <div class="booking-summary__member-callout">
+        <div class="booking-summary__member-callout" style="display: none;" data-member-callout>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M10 3.333l1.667 3.334 3.666.5-2.666 2.5.666 3.666L10 11.667l-3.333 1.666.666-3.666-2.666-2.5 3.666-.5L10 3.333z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
-            <div class="booking-summary__member-callout-title">Glow Club members save $X on this order</div>
-            <div class="booking-summary__member-callout-text">Join for $149/mo and the savings apply today</div>
+            <div class="booking-summary__member-callout-title" data-member-savings-text></div>
+            <div class="booking-summary__member-callout-text" data-member-price-text></div>
           </div>
         </div>
         
@@ -780,11 +780,11 @@
     <div class="booking-summary__pricing">
       <div class="summary-price booking-summary__due-today">
         <span class="summary-price__label">Due today</span>
-        <span class="summary-price__amount">$0</span>
+        <span class="summary-price__amount">{{ 0 | money }}</span>
       </div>
       <div class="summary-price booking-summary__due-visit">
         <span class="summary-price__label">Due at visit</span>
-        <span class="summary-price__amount">$0</span>
+        <span class="summary-price__amount">{{ 0 | money }}</span>
       </div>
     </div>
     
@@ -907,6 +907,18 @@
       "id": "step_4_heading",
       "label": "Step 4 Heading",
       "default": "Your details"
+    },
+    {
+      "type": "text",
+      "id": "confirmation_title",
+      "label": "Confirmation Title",
+      "default": "You're all set!"
+    },
+    {
+      "type": "textarea",
+      "id": "confirmation_message",
+      "label": "Confirmation Message",
+      "default": "We've sent a confirmation email with all the details. We look forward to seeing you."
     },
     {
       "type": "collection",

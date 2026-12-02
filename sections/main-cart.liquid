@@ -336,7 +336,7 @@
         <!-- Due Today -->
         <div class="cart-summary__due-today">
           <span class="cart-summary__due-today-label">Due today</span>
-          <span class="cart-summary__due-today-amount">$0</span>
+          <span class="cart-summary__due-today-amount">{{ cart.total_price | money }}</span>
         </div>
         
         <!-- Due at Visit -->
@@ -346,19 +346,34 @@
             <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <span style="flex: 1;">Due at visit (Dec 4)</span>
-          <span class="cart-summary__due-visit-amount">$0</span>
+          <span class="cart-summary__due-visit-amount">{{ 0 | money }}</span>
         </div>
         
+        {%- liquid
+          assign membership_product = section.settings.membership_product
+          assign membership_price = 0
+          assign membership_savings = 0
+          if membership_product != blank
+            assign membership_product_obj = all_products[membership_product]
+            if membership_product_obj
+              assign membership_price = membership_product_obj.price
+              assign membership_savings = cart.total_price | times: 0.15 | divided_by: 100
+            endif
+          endif
+        -%}
+        
+        {%- if membership_product != blank and membership_savings > 0 -%}
         <!-- Member Callout -->
         <div class="cart-summary__member-callout">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
             <path d="M10 3.333l1.667 3.334 3.666.5-2.666 2.5.666 3.666L10 11.667l-3.333 1.666.666-3.666-2.666-2.5 3.666-.5L10 3.333z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
-            <div class="cart-summary__member-callout-title">Glow Club members save $X on this order</div>
-            <div class="cart-summary__member-callout-text">Join for $149/mo and the savings apply today</div>
+            <div class="cart-summary__member-callout-title">Glow Club members save {{ membership_savings | money }} on this order</div>
+            <div class="cart-summary__member-callout-text">Join for {{ membership_price | money }}/mo and the savings apply today</div>
           </div>
         </div>
+        {%- endif -%}
         
         <!-- Checkbox -->
         <div class="cart-summary__checkbox">
@@ -369,7 +384,7 @@
         <!-- Checkout Button (populated by JS) -->
         <div class="cart-summary__actions">
           <button type="button" class="button button--primary" style="width: 100%; height: 52px; justify-content: space-between; display: flex; align-items: center;" disabled>
-            <span>Checkout · $0</span>
+            <span>Checkout · {{ cart.total_price | money }}</span>
             <span style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.833 14.167L14.167 5.833M14.167 5.833H5.833M14.167 5.833v8.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

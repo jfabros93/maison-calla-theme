@@ -28,7 +28,11 @@
     <div class="grid grid--3-col" id="related-products-{{ section.id }}">
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
         {%- for product in recommendations.products limit: limit -%}
-          {% render 'treatment-card', product: product, index: forloop.index %}
+          {%- if product.type == 'Treatment' or product.type == 'treatment' -%}
+            {% render 'treatment-card', product: product, index: forloop.index %}
+          {%- else -%}
+            {% render 'product-card-shop', product: product, index: forloop.index %}
+          {%- endif -%}
         {%- endfor -%}
       {%- else -%}
         {%- comment -%} Fallback to same collection {%- endcomment -%}
@@ -36,7 +40,11 @@
           {%- assign collection = product.collections.first -%}
           {%- for related_product in collection.products limit: limit -%}
             {%- unless related_product.id == product.id -%}
-              {% render 'treatment-card', product: related_product, index: forloop.index %}
+              {%- if related_product.type == 'Treatment' or related_product.type == 'treatment' -%}
+                {% render 'treatment-card', product: related_product, index: forloop.index %}
+              {%- else -%}
+                {% render 'product-card-shop', product: related_product, index: forloop.index %}
+              {%- endif -%}
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}

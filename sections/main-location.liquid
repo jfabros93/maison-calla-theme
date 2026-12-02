@@ -167,8 +167,42 @@
         {%- if section.settings.map_embed != blank -%}
           {{ section.settings.map_embed }}
         {%- else -%}
-          <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-text-muted);">
-            Map embed placeholder
+          {%- liquid
+            assign address_line = section.settings.address
+            if section.settings.city != blank
+              assign address_line = address_line | append: ', ' | append: section.settings.city
+            endif
+            if section.settings.state != blank
+              assign address_line = address_line | append: ' ' | append: section.settings.state
+            endif
+            if section.settings.zip != blank
+              assign address_line = address_line | append: ' ' | append: section.settings.zip
+            endif
+            assign maps_url = 'https://www.google.com/maps/search/?api=1&query=' | append: address_line | url_encode
+          -%}
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-6); height: 100%; padding: var(--spacing-8); background-color: var(--color-tan); border-radius: var(--radius-lg);">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.5); display: flex; align-items: center; justify-content: center;">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 2.5C13.096 2.5 7.5 8.096 7.5 15c0 9.375 12.5 22.5 12.5 22.5S32.5 24.375 32.5 15c0-6.904-5.596-12.5-12.5-12.5zm0 17.5a5 5 0 110-10 5 5 0 010 10z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600; font-size: 18px; margin-bottom: var(--spacing-2);">
+                {%- if section.settings.address != blank -%}
+                  {{ section.settings.address }}
+                {%- else -%}
+                  {{ section.settings.title | default: 'Location' }}
+                {%- endif -%}
+              </div>
+              {%- if section.settings.city != blank -%}
+                <div style="color: var(--color-text-muted); margin-bottom: var(--spacing-4);">
+                  {{ section.settings.city }}{%- if section.settings.state != blank -%}, {{ section.settings.state }}{%- endif -%}{%- if section.settings.zip != blank -%} {{ section.settings.zip }}{%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+            <a href="{{ maps_url }}" target="_blank" rel="noopener" class="button button--secondary">
+              Get directions
+            </a>
           </div>
         {%- endif -%}
       </div>

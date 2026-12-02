@@ -268,6 +268,20 @@
     border-radius: 50%;
     object-fit: cover;
     background-color: var(--color-sage-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-sage-deep);
+    flex-shrink: 0;
+  }
+  
+  .treatment-pdp__provider-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
   }
   
   .treatment-pdp__provider-info {
@@ -515,9 +529,9 @@
           {%- endif -%}
         </div>
         
-        {%- if product.images.size > 1 -%}
-          <div class="treatment-pdp__thumbnails">
-            {%- for image in product.images limit: 5 -%}
+        <div class="treatment-pdp__thumbnails">
+          {%- if product.images.size > 1 -%}
+            {%- for image in product.images limit: 4 -%}
               <button 
                 type="button"
                 class="treatment-pdp__thumbnail{% if forloop.first %} active{% endif %}"
@@ -528,8 +542,20 @@
                 <img src="{{ image | image_url: width: 100 }}" alt="{{ image.alt | default: product.title | escape }}" width="100" height="100">
               </button>
             {%- endfor -%}
-          </div>
-        {%- endif -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              <button 
+                type="button"
+                class="treatment-pdp__thumbnail{% if forloop.first %} active{% endif %}"
+                data-thumbnail
+                data-image-url="{{ 'mc-treatment-0' | append: i | append: '.jpg' | asset_url }}"
+                aria-label="View concept image {{ i }}"
+              >
+                <img src="{{ 'mc-treatment-0' | append: i | append: '.jpg' | asset_url }}" alt="Treatment concept {{ i }}, Maison Calla" width="100" height="100">
+              </button>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
       </div>
       
       <div class="treatment-pdp__booking-panel">
@@ -563,12 +589,19 @@
           </div>
         </div>
         
-        {%- comment -%} Variant Options {%- endcomment -%}
+        {%- comment -%} Sessions / Variant Options {%- endcomment -%}
         {%- if product.has_only_default_variant == false -%}
           <div class="treatment-pdp__section">
-            <h3 class="treatment-pdp__section-title">Options</h3>
+            <h3 class="treatment-pdp__section-title">Sessions</h3>
             <div class="treatment-pdp__option-tiles">
               {%- for variant in product.variants -%}
+                {%- liquid
+                  assign save_percent = 0
+                  if variant.compare_at_price > variant.price
+                    assign price_diff = variant.compare_at_price | minus: variant.price
+                    assign save_percent = price_diff | times: 100 | divided_by: variant.compare_at_price
+                  endif
+                -%}
                 <label class="treatment-pdp__option-tile{% if variant == product.selected_or_first_available_variant %} selected{% endif %}">
                   <input 
                     type="radio" 
@@ -577,9 +610,9 @@
                     {% if variant == product.selected_or_first_available_variant %}checked{% endif %}
                   >
                   <div class="treatment-pdp__option-title">{{ variant.title }}</div>
-                  <div class="treatment-pdp__option-subtitle">${{ variant.price | money_without_currency | remove: ',' }}</div>
-                  {%- if variant.compare_at_price > variant.price -%}
-                    <span class="chip chip--save treatment-pdp__save-chip">Save 15%</span>
+                  <div class="treatment-pdp__option-subtitle">{{ variant.price | money }}</div>
+                  {%- if save_percent > 0 -%}
+                    <span class="chip chip--save treatment-pdp__save-chip">Save {{ save_percent }}%</span>
                   {%- endif -%}
                 </label>
               {%- endfor -%}
@@ -592,14 +625,18 @@
           <h3 class="treatment-pdp__section-title">Provider</h3>
           <div class="treatment-pdp__provider-tiles">
             <label class="treatment-pdp__provider-tile selected">
-              <div class="treatment-pdp__provider-avatar"></div>
+              <div class="treatment-pdp__provider-avatar">
+                SC
+              </div>
               <div class="treatment-pdp__provider-info">
                 <div class="treatment-pdp__provider-name">Dr. Sarah Chen</div>
                 <div class="treatment-pdp__provider-role">Dermatologist</div>
               </div>
             </label>
             <label class="treatment-pdp__provider-tile">
-              <div class="treatment-pdp__provider-avatar"></div>
+              <div class="treatment-pdp__provider-avatar">
+                LM
+              </div>
               <div class="treatment-pdp__provider-info">
                 <div class="treatment-pdp__provider-name">Lisa Martinez</div>
                 <div class="treatment-pdp__provider-role">Nurse Practitioner</div>

@@ -316,7 +316,7 @@
       html += `<p><strong>Studio:</strong> ${item.properties.location}</p>`;
     }
     
-    html += '<p class="reschedule-note"><a href="/pages/booking">Reschedule</a></p>';
+    html += '<p class="reschedule-note"><a href="/pages/book">Reschedule</a></p>';
     html += '</div>';
     
     return html;
