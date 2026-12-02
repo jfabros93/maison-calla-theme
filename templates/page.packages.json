@@ -12,44 +12,44 @@
         "package_1": {
           "type": "package",
           "settings": {
-            "title": "Essential",
-            "price": "$99",
-            "price_label": "per month",
-            "sessions": "1 signature facial per month",
-            "savings": "",
-            "description": "Perfect for maintaining healthy, glowing skin with consistent care.",
-            "features": "1 signature facial per month\n10% off all retail products\nPriority booking\nBirthday treatment",
+            "title": "Glow Series",
+            "price": "$450",
+            "price_label": "one-time payment",
+            "sessions": "3 signature facial sessions",
+            "savings": "Save $105",
+            "description": "Three signature facials to establish your healthy glow routine.",
+            "features": "3 signature facial sessions\nFlexible scheduling\nValid for 6 months\nTransferable to family",
             "featured": false,
-            "cta_label": "Learn more"
+            "cta_label": "Book package"
           }
         },
         "package_2": {
           "type": "package",
           "settings": {
-            "title": "Glow Club",
-            "price": "$199",
-            "price_label": "per month",
-            "sessions": "2 treatments per month",
-            "savings": "",
-            "description": "Our most popular membership for comprehensive skincare and exclusive perks.",
-            "features": "2 treatments per month\n15% off all products\nFree add-on with each visit\nPriority booking\nMember-only events",
+            "title": "Renewal Series",
+            "price": "$850",
+            "price_label": "one-time payment",
+            "sessions": "3 microneedling sessions",
+            "savings": "Save $200",
+            "description": "Three microneedling sessions for visible texture and tone improvement.",
+            "features": "3 microneedling sessions\nPriority booking\nComplimentary consultation\nValid for 1 year\n10% off retail products",
             "featured": true,
             "badge_text": "Most Popular",
-            "cta_label": "Join now"
+            "cta_label": "Book package"
           }
         },
         "package_3": {
           "type": "package",
           "settings": {
-            "title": "Elite",
-            "price": "$349",
-            "price_label": "per month",
-            "sessions": "Unlimited monthly facials",
-            "savings": "",
-            "description": "Complete luxury skincare with unlimited access and VIP benefits.",
-            "features": "Unlimited monthly facials\n20% off all products & treatments\nComplimentary enhancements\nVIP concierge booking\nExclusive member events",
+            "title": "Transformation Series",
+            "price": "$1,250",
+            "price_label": "one-time payment",
+            "sessions": "3 laser resurfacing sessions",
+            "savings": "Save $350",
+            "description": "Complete laser resurfacing series for dramatic skin renewal.",
+            "features": "3 laser resurfacing sessions\nMedical consultation included\nAftercare kit included\nValid for 1 year\n15% off all products",
             "featured": false,
-            "cta_label": "Learn more"
+            "cta_label": "Book package"
           }
         }
       },
@@ -59,8 +59,8 @@
         "package_3"
       ],
       "settings": {
-        "heading": "Memberships",
-        "subheading": "Invest in your skin with our monthly membership programs"
+        "heading": "Treatment Packages",
+        "subheading": "Save more with our multi-session packages designed for optimal results"
       }
     },
     "cta_band": {
