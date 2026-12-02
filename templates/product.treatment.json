@@ -73,28 +73,28 @@
       "type": "faq",
       "blocks": {
         "faq_1": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "How often should I get this treatment?",
             "answer": "<p>For optimal results, we recommend monthly treatments. Your provider will create a personalized plan based on your skin goals.</p>"
           }
         },
         "faq_2": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "Will I see results immediately?",
             "answer": "<p>Many clients notice an immediate glow and improved texture. Results continue to improve over the following days as your skin continues to benefit from the treatment.</p>"
           }
         },
         "faq_3": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "Can I wear makeup after?",
             "answer": "<p>We recommend waiting at least 4-6 hours before applying makeup to allow your skin to fully absorb the benefits of the treatment.</p>"
           }
         },
         "faq_4": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "Is there any downtime?",
             "answer": "<p>No downtime is required. You may experience mild redness that typically subsides within an hour. You can return to your normal activities immediately.</p>"

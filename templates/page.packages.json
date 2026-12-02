@@ -74,28 +74,28 @@
       "type": "faq",
       "blocks": {
         "faq_1": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "How long are packages valid?",
             "answer": "<p>Essential packages are valid for 6 months, Premium packages for 1 year, and Elite memberships are ongoing monthly subscriptions that can be cancelled anytime.</p>"
           }
         },
         "faq_2": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "Can I share my package with family or friends?",
             "answer": "<p>Yes! Package sessions can be transferred to immediate family members. Please contact us to coordinate.</p>"
           }
         },
         "faq_3": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "What if I need to cancel my membership?",
             "answer": "<p>Elite memberships can be cancelled at any time with 30 days notice. No cancellation fees apply.</p>"
           }
         },
         "faq_4": {
-          "type": "faq",
+          "type": "faq_item",
           "settings": {
             "question": "Can I apply my package to any treatment?",
             "answer": "<p>Yes! Package sessions can be used for any of our standard treatments. Some specialty treatments may require an additional fee.</p>"
