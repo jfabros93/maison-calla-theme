@@ -12,44 +12,44 @@
         "package_1": {
           "type": "package",
           "settings": {
-            "title": "Essential Package",
-            "price": "$450",
-            "price_label": "one-time payment",
-            "sessions": "3 treatment sessions",
-            "savings": "Save $50 vs. individual sessions",
-            "description": "Perfect for trying multiple treatments at a discounted rate.",
-            "features": "3 treatment sessions of your choice\nFlexible scheduling\nValid for 6 months\nTransferable to family",
+            "title": "Essential",
+            "price": "$99",
+            "price_label": "per month",
+            "sessions": "1 signature facial per month",
+            "savings": "",
+            "description": "Perfect for maintaining healthy, glowing skin with consistent care.",
+            "features": "1 signature facial per month\n10% off all retail products\nPriority booking\nBirthday treatment",
             "featured": false,
-            "cta_label": "Book Essential Package"
+            "cta_label": "Learn more"
           }
         },
         "package_2": {
           "type": "package",
           "settings": {
-            "title": "Premium Package",
-            "price": "$850",
-            "price_label": "one-time payment",
-            "sessions": "6 treatment sessions",
-            "savings": "Save $150 vs. individual sessions",
-            "description": "Our most popular package for comprehensive results.",
-            "features": "6 treatment sessions of your choice\nPriority booking\nComplimentary consultation\nValid for 1 year\n10% off retail products",
+            "title": "Glow Club",
+            "price": "$199",
+            "price_label": "per month",
+            "sessions": "2 treatments per month",
+            "savings": "",
+            "description": "Our most popular membership for comprehensive skincare and exclusive perks.",
+            "features": "2 treatments per month\n15% off all products\nFree add-on with each visit\nPriority booking\nMember-only events",
             "featured": true,
             "badge_text": "Most Popular",
-            "cta_label": "Book Premium Package"
+            "cta_label": "Join now"
           }
         },
         "package_3": {
           "type": "package",
           "settings": {
-            "title": "Elite Membership",
-            "price": "$199",
+            "title": "Elite",
+            "price": "$349",
             "price_label": "per month",
-            "sessions": "Monthly membership benefits",
-            "savings": "Best value for regular treatments",
-            "description": "Join our membership for ongoing care and exclusive perks.",
-            "features": "1 treatment per month\n20% off all additional services\n15% off retail products\nExclusive member events\nPriority booking\nCancel anytime",
+            "sessions": "Unlimited monthly facials",
+            "savings": "",
+            "description": "Complete luxury skincare with unlimited access and VIP benefits.",
+            "features": "Unlimited monthly facials\n20% off all products & treatments\nComplimentary enhancements\nVIP concierge booking\nExclusive member events",
             "featured": false,
-            "cta_label": "Join Membership"
+            "cta_label": "Learn more"
           }
         }
       },
@@ -59,15 +59,16 @@
         "package_3"
       ],
       "settings": {
-        "heading": "Packages & Memberships",
-        "subheading": "Save more with our treatment packages and membership programs designed for your wellness journey"
+        "heading": "Memberships",
+        "subheading": "Invest in your skin with our monthly membership programs"
       }
     },
-    "booking_app": {
-      "type": "booking-app",
+    "cta_band": {
+      "type": "cta-band",
       "settings": {
-        "heading": "Book Your Package",
-        "subheading": "Select your package and schedule your first session"
+        "text": "Ready to get started? Book your consultation.",
+        "button_label": "Book now",
+        "button_link": "/pages/book"
       }
     },
     "package_faq": {
@@ -117,7 +118,7 @@
   "order": [
     "main",
     "packages",
-    "booking_app",
+    "cta_band",
     "package_faq"
   ]
 }
