@@ -557,11 +557,26 @@
           {%- endif -%}
         </div>
       </div>
+      {%- liquid
+        assign selected_variant = product.selected_or_first_available_variant
+        assign variant_price = selected_variant.price
+        assign deposit_percent = product.metafields.treatment.deposit_percent | default: 25
+        assign deposit_amount = variant_price | times: deposit_percent | divided_by: 100
+        assign remaining_amount = variant_price | minus: deposit_amount
+      -%}
       
-      <div class="treatment-pdp__booking-panel">
+      <div class="treatment-pdp__booking-panel" data-variant-price="{{ variant_price }}" data-deposit-percent="{{ deposit_percent }}">
         <div class="treatment-pdp__header">
-          {%- if product.metafields.treatment.eyebrow != blank -%}
-            <div class="eyebrow">{{ product.metafields.treatment.eyebrow }}</div>
+          {%- liquid
+            assign category = product.metafields.treatment.category | default: product.type
+            if category != blank
+              assign eyebrow_text = 'MEDICAL SPA · ' | append: category | upcase
+            else
+              assign eyebrow_text = 'MEDICAL SPA'
+            endif
+          -%}
+          {%- if eyebrow_text != blank -%}
+            <div class="eyebrow">{{ eyebrow_text }}</div>
           {%- endif -%}
           
           <h1 class="treatment-pdp__title">{{ product.title }}</h1>
@@ -697,7 +712,7 @@
         {%- comment -%} Payment Toggle {%- endcomment -%}
         <div class="treatment-pdp__payment-toggle">
           <button type="button" class="treatment-pdp__payment-option active" data-payment="deposit">
-            Pay $50 deposit today
+            Pay {{ deposit_amount | money }} deposit today
           </button>
           <button type="button" class="treatment-pdp__payment-option" data-payment="full">
             Pay in full
@@ -708,22 +723,22 @@
         <div class="treatment-pdp__summary">
           <div class="treatment-pdp__summary-row">
             <span class="treatment-pdp__summary-label">Due at visit</span>
-            <span class="treatment-pdp__summary-value" data-summary-visit>$100</span>
+            <span class="treatment-pdp__summary-value" data-summary-visit>{{ remaining_amount | money }}</span>
           </div>
           <div class="treatment-pdp__summary-row">
             <span class="treatment-pdp__summary-label">Due today</span>
-            <span class="treatment-pdp__summary-value" data-summary-today>$50</span>
+            <span class="treatment-pdp__summary-value" data-summary-today>{{ deposit_amount | money }}</span>
           </div>
         </div>
         
         {%- comment -%} Actions {%- endcomment -%}
         <div class="treatment-pdp__actions">
-          <button type="button" class="button button--primary button--full-width" data-book-cta data-cta-type="book">
+          <a href="/pages/book?treatment={{ product.handle }}" class="button button--primary button--full-width" data-book-cta data-cta-type="book">
             Book this treatment
-          </button>
-          <button type="button" class="button button--secondary button--full-width" data-book-cta data-cta-type="consult">
+          </a>
+          <a href="/pages/book?type=consult&treatment={{ product.handle }}" class="button button--secondary button--full-width" data-book-cta data-cta-type="consult">
             Book a free consultation
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -733,12 +748,12 @@
 {%- comment -%} Mobile Sticky Bar {%- endcomment -%}
 <div class="treatment-pdp__mobile-sticky-bar">
   <div class="treatment-pdp__mobile-sticky-bar-info">
-    <div class="treatment-pdp__mobile-sticky-bar-price">$50 today</div>
+    <div class="treatment-pdp__mobile-sticky-bar-price" data-mobile-price>{{ deposit_amount | money }} today</div>
     <div class="treatment-pdp__mobile-sticky-bar-meta">Fri, Dec 4 · 1:00 PM</div>
   </div>
-  <button type="button" class="button button--primary" data-book-cta data-cta-type="book">
+  <a href="/pages/book?treatment={{ product.handle }}" class="button button--primary" data-book-cta data-cta-type="book">
     Book
-  </button>
+  </a>
 </div>
 
 <script>
@@ -795,24 +810,64 @@
       });
     });
     
-    // Payment toggle
+    // Payment toggle and price calculation
+    const bookingPanel = document.querySelector('.treatment-pdp__booking-panel');
     const paymentOptions = document.querySelectorAll('.treatment-pdp__payment-option');
     const summaryVisit = document.querySelector('[data-summary-visit]');
     const summaryToday = document.querySelector('[data-summary-today]');
+    const mobilePrice = document.querySelector('[data-mobile-price]');
+    const depositButton = document.querySelector('[data-payment="deposit"]');
+    
+    function formatMoney(cents) {
+      return '$' + (cents / 100).toFixed(2).replace(/\.00$/, '');
+    }
+    
+    function updatePrices() {
+      const variantPrice = parseInt(bookingPanel.getAttribute('data-variant-price') || 0);
+      const depositPercent = parseInt(bookingPanel.getAttribute('data-deposit-percent') || 25);
+      const depositAmount = Math.floor(variantPrice * depositPercent / 100);
+      const remainingAmount = variantPrice - depositAmount;
+      
+      const activePayment = document.querySelector('.treatment-pdp__payment-option.active');
+      const paymentType = activePayment ? activePayment.getAttribute('data-payment') : 'deposit';
+      
+      // Update deposit button text
+      depositButton.textContent = 'Pay ' + formatMoney(depositAmount) + ' deposit today';
+      
+      if (paymentType === 'deposit') {
+        summaryVisit.textContent = formatMoney(remainingAmount);
+        summaryToday.textContent = formatMoney(depositAmount);
+        if (mobilePrice) {
+          mobilePrice.textContent = formatMoney(depositAmount) + ' today';
+        }
+      } else {
+        summaryVisit.textContent = '$0';
+        summaryToday.textContent = formatMoney(variantPrice);
+        if (mobilePrice) {
+          mobilePrice.textContent = formatMoney(variantPrice) + ' today';
+        }
+      }
+    }
     
     paymentOptions.forEach(function(option) {
       option.addEventListener('click', function() {
         paymentOptions.forEach(o => o.classList.remove('active'));
         this.classList.add('active');
-        
-        const paymentType = this.getAttribute('data-payment');
-        if (paymentType === 'deposit') {
-          summaryVisit.textContent = '$100';
-          summaryToday.textContent = '$50';
-        } else {
-          summaryVisit.textContent = '$0';
-          summaryToday.textContent = '$150';
-        }
+        updatePrices();
+      });
+    });
+    
+    // Variant selection handler
+    const variantInputs = document.querySelectorAll('input[name="variant_id"]');
+    variantInputs.forEach(function(input) {
+      input.addEventListener('change', function() {
+        // Find the selected variant's price
+        const selectedTile = this.closest('.treatment-pdp__option-tile');
+        const priceText = selectedTile.querySelector('.treatment-pdp__option-subtitle').textContent;
+        // Extract cents from price text like "$185.00"
+        const priceCents = Math.round(parseFloat(priceText.replace(/[^0-9.]/g, '')) * 100);
+        bookingPanel.setAttribute('data-variant-price', priceCents);
+        updatePrices();
       });
     });
   })();

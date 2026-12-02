@@ -11,47 +11,53 @@
   if demo
     assign card_title = 'Signature Hydrafacial'
     assign card_description = 'Deep cleansing with gentle exfoliation and intense hydration for immediate glow.'
-    assign card_price = 150
+    assign card_price = 18500
     assign card_duration = '60 min'
     assign card_category = 'Facials'
     assign card_category_handle = 'facials'
-    assign card_url = '#'
+    assign card_url = '/products/signature-hydrafacial'
     assign card_image = blank
     
     if index == 2
-      assign card_title = 'Botox Treatment'
-      assign card_description = 'Smooth fine lines and wrinkles with precision injections by licensed providers.'
-      assign card_price = 300
-      assign card_category = 'Injectables'
-      assign card_category_handle = 'injectables'
+      assign card_title = 'The Signature'
+      assign card_description = 'Precision microneedling to stimulate collagen and smooth fine lines and texture.'
+      assign card_price = 22500
+      assign card_duration = '75 min'
+      assign card_category = 'Facials'
+      assign card_category_handle = 'facials'
+      assign card_url = '/products/the-signature'
     elsif index == 3
-      assign card_title = 'Laser Hair Removal'
-      assign card_description = 'Permanent hair reduction with advanced laser technology and minimal discomfort.'
-      assign card_price = 200
-      assign card_duration = '45 min'
+      assign card_title = 'The Renew'
+      assign card_description = 'Fractional laser resurfacing for smoother texture and more even tone.'
+      assign card_price = 45000
+      assign card_duration = '60 min'
       assign card_category = 'Laser'
       assign card_category_handle = 'laser'
+      assign card_url = '/products/the-renew'
     elsif index == 4
-      assign card_title = 'Dermaplaning Facial'
-      assign card_description = 'Gentle exfoliation removing dead skin and peach fuzz for ultra-smooth texture.'
-      assign card_price = 120
-      assign card_duration = '50 min'
-      assign card_category = 'Facials'
-      assign card_category_handle = 'facials'
-    elsif index == 5
-      assign card_title = 'Body Contouring'
-      assign card_description = 'Non-invasive body sculpting to target stubborn areas and enhance natural contours.'
-      assign card_price = 450
-      assign card_duration = '90 min'
-      assign card_category = 'Body'
-      assign card_category_handle = 'body'
-    elsif index == 6
-      assign card_title = 'Chemical Peel'
-      assign card_description = 'Renew your skin with professional-grade peels for improved tone and texture.'
-      assign card_price = 180
+      assign card_title = 'The Restore'
+      assign card_description = 'Professional-grade chemical peel to renew skin and improve tone.'
+      assign card_price = 22500
       assign card_duration = '45 min'
       assign card_category = 'Facials'
       assign card_category_handle = 'facials'
+      assign card_url = '/products/the-restore'
+    elsif index == 5
+      assign card_title = 'Dysport 50 Units'
+      assign card_description = 'Smooth fine lines and wrinkles with precision neurotoxin injections.'
+      assign card_price = 20000
+      assign card_duration = '30 min'
+      assign card_category = 'Injectables'
+      assign card_category_handle = 'injectables'
+      assign card_url = '/products/dysport-50-units'
+    elsif index == 6
+      assign card_title = 'Nasolabial Folds'
+      assign card_description = 'Dermal filler treatment to soften smile lines and restore volume.'
+      assign card_price = 60000
+      assign card_duration = '45 min'
+      assign card_category = 'Injectables'
+      assign card_category_handle = 'injectables'
+      assign card_url = '/products/nasolabial-folds'
     endif
   else
     assign card_title = product.title

@@ -209,7 +209,7 @@
         
         {%- if section.settings.button_label != blank -%}
           <div>
-            <a href="{{ section.settings.button_link }}" class="button button--primary">
+            <a href="{{ section.settings.button_link | default: '/pages/locations' }}" class="button button--primary">
               {{ section.settings.button_label }}
             </a>
           </div>
@@ -266,7 +266,14 @@
               
               <div class="location-card__footer">
                 {%- if block.settings.link_label != blank -%}
-                  <a href="{{ block.settings.link_url }}" class="location-card__link">
+                  {%- liquid
+                    assign link_url = block.settings.link_url
+                    if link_url == blank and block.settings.address != blank
+                      assign encoded_address = block.settings.address | replace: ' ', '+' | replace: "\n", '%2C+' | url_encode
+                      assign link_url = 'https://www.google.com/maps/search/?api=1&query=' | append: encoded_address
+                    endif
+                  -%}
+                  <a href="{{ link_url }}" class="location-card__link">
                     {{ block.settings.link_label }}
                   </a>
                   <div class="location-card__arrow">

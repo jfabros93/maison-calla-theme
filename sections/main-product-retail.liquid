@@ -372,7 +372,7 @@
           assign category = product.metafields.product.category | default: product.metafields.custom.category | default: product.type
           assign subtitle = product.metafields.product.subtitle | default: product.metafields.custom.subtitle
           assign ingredients = product.metafields.product.ingredients | default: product.metafields.custom.ingredients
-          assign how_to_use = product.metafields.product.how_to_use | default: product.metafields.custom.how_to_use
+          assign how_to_use = product.metafields.product.how_to | default: product.metafields.custom.how_to
         -%}
         
         {%- if category != blank -%}

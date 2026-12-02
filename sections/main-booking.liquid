@@ -702,7 +702,7 @@
         
         <div class="booking-summary__policy">
           <div class="policy__title">{{ section.settings.policy_title | default: "Cancellation policy" }}</div>
-          <p class="policy__text">{{ section.settings.policy_text | default: "Free reschedule or cancel up to 24 hours before. Later changes forfeit the $50 deposit." }}</p>
+          <p class="policy__text">{{ section.settings.policy_text | default: "Free reschedule or cancel up to 24 hours before. Later changes forfeit the deposit." }}</p>
         </div>
         
         <div class="booking-summary__actions">
@@ -731,9 +731,9 @@
           </div>
           <div class="booking-summary__trust-item">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 1.333l1.333 2.667 2.934.4-2.134 2 .534 2.933L8 7.667 5.333 9.333l.534-2.933-2.134-2 2.934-.4L8 1.333z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 14.667V8M8 14.667l3.333-3.334M8 14.667L4.667 11.333M14.667 8V3.333c0-.733-.6-1.333-1.334-1.333H2.667c-.734 0-1.334.6-1.334 1.333V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Glow Club members pay $148 for this visit
+            Deposit required to hold your time
           </div>
         </div>
         
@@ -753,8 +753,8 @@
 <div class="booking-mobile-bar">
   <div class="mobile-bar__content">
     <div class="mobile-bar__info">
-      <div class="mobile-bar__price">$50 deposit</div>
-      <div class="mobile-bar__details">Select treatment to continue</div>
+      <div class="mobile-bar__price" data-mobile-deposit>Select treatment</div>
+      <div class="mobile-bar__details">Deposit required</div>
     </div>
     <button type="button" class="mobile-bar__expand" data-expand-sheet aria-label="View booking summary">
       Summary ↑

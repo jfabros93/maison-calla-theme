@@ -12,44 +12,44 @@
         "package_1": {
           "type": "package",
           "settings": {
-            "title": "Essential Package",
+            "title": "Glow Series",
             "price": "$450",
             "price_label": "one-time payment",
-            "sessions": "3 treatment sessions",
-            "savings": "Save $50 vs. individual sessions",
-            "description": "Perfect for trying multiple treatments at a discounted rate.",
-            "features": "3 treatment sessions of your choice\nFlexible scheduling\nValid for 6 months\nTransferable to family",
+            "sessions": "3 signature facial sessions",
+            "savings": "Save $105",
+            "description": "Three signature facials to establish your healthy glow routine.",
+            "features": "3 signature facial sessions\nFlexible scheduling\nValid for 6 months\nTransferable to family",
             "featured": false,
-            "cta_label": "Book Essential Package"
+            "cta_label": "Book package"
           }
         },
         "package_2": {
           "type": "package",
           "settings": {
-            "title": "Premium Package",
+            "title": "Renewal Series",
             "price": "$850",
             "price_label": "one-time payment",
-            "sessions": "6 treatment sessions",
-            "savings": "Save $150 vs. individual sessions",
-            "description": "Our most popular package for comprehensive results.",
-            "features": "6 treatment sessions of your choice\nPriority booking\nComplimentary consultation\nValid for 1 year\n10% off retail products",
+            "sessions": "3 microneedling sessions",
+            "savings": "Save $200",
+            "description": "Three microneedling sessions for visible texture and tone improvement.",
+            "features": "3 microneedling sessions\nPriority booking\nComplimentary consultation\nValid for 1 year\n10% off retail products",
             "featured": true,
             "badge_text": "Most Popular",
-            "cta_label": "Book Premium Package"
+            "cta_label": "Book package"
           }
         },
         "package_3": {
           "type": "package",
           "settings": {
-            "title": "Elite Membership",
-            "price": "$199",
-            "price_label": "per month",
-            "sessions": "Monthly membership benefits",
-            "savings": "Best value for regular treatments",
-            "description": "Join our membership for ongoing care and exclusive perks.",
-            "features": "1 treatment per month\n20% off all additional services\n15% off retail products\nExclusive member events\nPriority booking\nCancel anytime",
+            "title": "Transformation Series",
+            "price": "$1,250",
+            "price_label": "one-time payment",
+            "sessions": "3 laser resurfacing sessions",
+            "savings": "Save $350",
+            "description": "Complete laser resurfacing series for dramatic skin renewal.",
+            "features": "3 laser resurfacing sessions\nMedical consultation included\nAftercare kit included\nValid for 1 year\n15% off all products",
             "featured": false,
-            "cta_label": "Join Membership"
+            "cta_label": "Book package"
           }
         }
       },
@@ -59,15 +59,16 @@
         "package_3"
       ],
       "settings": {
-        "heading": "Packages & Memberships",
-        "subheading": "Save more with our treatment packages and membership programs designed for your wellness journey"
+        "heading": "Treatment Packages",
+        "subheading": "Save more with our multi-session packages designed for optimal results"
       }
     },
-    "booking_app": {
-      "type": "booking-app",
+    "cta_band": {
+      "type": "cta-band",
       "settings": {
-        "heading": "Book Your Package",
-        "subheading": "Select your package and schedule your first session"
+        "text": "Ready to get started? Book your consultation.",
+        "button_label": "Book now",
+        "button_link": "/pages/book"
       }
     },
     "package_faq": {
@@ -117,7 +118,7 @@
   "order": [
     "main",
     "packages",
-    "booking_app",
+    "cta_band",
     "package_faq"
   ]
 }

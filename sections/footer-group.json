@@ -9,14 +9,14 @@
           "type": "menu",
           "settings": {
             "heading": "Treatments",
-            "fallback_links": "Facials:/collections/treatments\nInjectables:/collections/treatments\nLaser:/collections/treatments\nBody:/collections/treatments"
+            "fallback_links": "Facials:/collections/treatments?filter=facials\nInjectables:/collections/treatments?filter=injectables\nLaser:/collections/treatments?filter=laser\nPackages:/pages/packages"
           }
         },
         "shop_menu": {
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "fallback_links": "Best sellers:/collections/shop\nSkincare sets:/collections/shop\nGift cards:/collections/shop\nMemberships:/pages/packages"
+            "fallback_links": "Best sellers:/collections/shop\nSerums:/collections/shop?filter=serums\nSun care:/collections/shop?filter=sun-care\nMemberships:/pages/packages"
           }
         },
         "visit_menu": {
