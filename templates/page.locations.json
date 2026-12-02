@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "locations-list",
+      "blocks": {
+        "location_sf": {
+          "type": "location",
+          "settings": {
+            "name": "San Francisco",
+            "address": "101 Concept Way\nSan Francisco, CA 94100",
+            "phone": "(555) 123-4567",
+            "hours": "Monday - Friday: 9am - 7pm\nSaturday: 10am - 5pm\nSunday: Closed",
+            "page_url": "",
+            "book_link": "/pages/book"
+          }
+        },
+        "location_oak": {
+          "type": "location",
+          "settings": {
+            "name": "Oakland",
+            "address": "202 Demo Street\nOakland, CA 94600",
+            "phone": "(555) 234-5678",
+            "hours": "Monday - Friday: 9am - 7pm\nSaturday: 10am - 5pm\nSunday: Closed",
+            "page_url": "",
+            "book_link": "/pages/book"
+          }
+        },
+        "location_berk": {
+          "type": "location",
+          "settings": {
+            "name": "Berkeley",
+            "address": "303 Sample Avenue\nBerkeley, CA 94700",
+            "phone": "(555) 345-6789",
+            "hours": "Monday - Friday: 9am - 7pm\nSaturday: 10am - 5pm\nSunday: Closed",
+            "page_url": "",
+            "book_link": "/pages/book"
+          }
+        }
+      },
+      "block_order": [
+        "location_sf",
+        "location_oak",
+        "location_berk"
+      ],
+      "settings": {
+        "heading": "Our Locations"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
