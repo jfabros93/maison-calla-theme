@@ -152,7 +152,7 @@
             "description": "Perfect for maintaining healthy, glowing skin with consistent care.",
             "features": "1 signature facial per month\n10% off all retail products\nPriority booking\nBirthday treatment",
             "button_label": "Learn more",
-            "button_link": "/pages/packages",
+            "button_link": "/pages/packages#memberships",
             "featured": false
           }
         },
@@ -165,7 +165,7 @@
             "description": "Our most popular membership for comprehensive skincare and exclusive perks.",
             "features": "2 treatments per month\n15% off all products\nFree add-on with each visit\nPriority booking\nMember-only events",
             "button_label": "Join now",
-            "button_link": "/pages/packages",
+            "button_link": "/pages/packages#memberships",
             "featured": true
           }
         },
@@ -178,7 +178,7 @@
             "description": "Complete luxury skincare with unlimited access and VIP benefits.",
             "features": "Unlimited monthly facials\n20% off all products & treatments\nComplimentary enhancements\nVIP concierge booking\nExclusive member events",
             "button_label": "Learn more",
-            "button_link": "/pages/packages",
+            "button_link": "/pages/packages#memberships",
             "featured": false
           }
         }
@@ -200,6 +200,7 @@
         "heading": "Results, shown honestly.",
         "treatment": "Hydrafacial + Microneedling",
         "result": "Smoother texture and refined pores after 3 sessions",
+        "button_label": "View treatments",
         "button_link": "/collections/treatments"
       }
     },
