@@ -27,10 +27,10 @@
           "type": "package",
           "settings": {
             "title": "Renewal Series",
-            "price": "$850",
+            "price": "$750",
             "price_label": "one-time payment",
             "sessions": "3 microneedling sessions",
-            "savings": "Save $200",
+            "savings": "Save $75",
             "description": "Three microneedling sessions for visible texture and tone improvement.",
             "features": "3 microneedling sessions\nPriority booking\nComplimentary consultation\nValid for 1 year\n10% off retail products",
             "featured": true,
@@ -41,13 +41,13 @@
         "package_3": {
           "type": "package",
           "settings": {
-            "title": "Transformation Series",
-            "price": "$1,250",
+            "title": "Radiance Series",
+            "price": "$420",
             "price_label": "one-time payment",
-            "sessions": "3 laser resurfacing sessions",
-            "savings": "Save $350",
-            "description": "Complete laser resurfacing series for dramatic skin renewal.",
-            "features": "3 laser resurfacing sessions\nMedical consultation included\nAftercare kit included\nValid for 1 year\n15% off all products",
+            "sessions": "3 chemical peel sessions",
+            "savings": "Save $75",
+            "description": "Three chemical peel sessions to brighten and refine your skin.",
+            "features": "3 chemical peel sessions\nFlexible scheduling\nComplimentary consultation\nValid for 1 year\n10% off retail products",
             "featured": false,
             "cta_label": "Book package"
           }
@@ -71,6 +71,55 @@
         "button_link": "/pages/book"
       }
     },
+    "memberships": {
+      "type": "membership-cards",
+      "blocks": {
+        "membership_1": {
+          "type": "membership",
+          "settings": {
+            "title": "Essential",
+            "price": "$99",
+            "price_period": "per month",
+            "description": "Perfect for maintaining healthy, glowing skin with consistent care.",
+            "features": "1 signature facial per month\n10% off all retail products\nPriority booking\nBirthday treatment",
+            "button_label": "Learn more",
+            "button_link": "/pages/book",
+            "featured": false
+          }
+        },
+        "membership_2": {
+          "type": "membership",
+          "settings": {
+            "title": "Glow Club",
+            "price": "$199",
+            "price_period": "per month",
+            "description": "Our most popular membership for comprehensive skincare and exclusive perks.",
+            "features": "2 treatments per month\n15% off all products\nFree add-on with each visit\nPriority booking\nMember-only events",
+            "button_label": "Join now",
+            "button_link": "/pages/book",
+            "featured": true
+          }
+        },
+        "membership_3": {
+          "type": "membership",
+          "settings": {
+            "title": "Elite",
+            "price": "$349",
+            "price_period": "per month",
+            "description": "Complete luxury skincare with unlimited access and VIP benefits.",
+            "features": "Unlimited monthly facials\n20% off all products & treatments\nComplimentary enhancements\nVIP concierge booking\nExclusive member events",
+            "button_label": "Learn more",
+            "button_link": "/pages/book",
+            "featured": false
+          }
+        }
+      },
+      "block_order": ["membership_1", "membership_2", "membership_3"],
+      "settings": {
+        "eyebrow": "Memberships",
+        "heading": "Invest in your skin"
+      }
+    },
     "package_faq": {
       "type": "faq",
       "blocks": {
@@ -78,7 +127,7 @@
           "type": "faq_item",
           "settings": {
             "question": "How long are packages valid?",
-            "answer": "<p>Essential packages are valid for 6 months, Premium packages for 1 year, and Elite memberships are ongoing monthly subscriptions that can be cancelled anytime.</p>"
+            "answer": "<p>Glow Series, Renewal Series and Radiance Series packages are valid for 6 months to 1 year depending on the package. Memberships are ongoing monthly subscriptions.</p>"
           }
         },
         "faq_2": {
@@ -92,7 +141,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What if I need to cancel my membership?",
-            "answer": "<p>Elite memberships can be cancelled at any time with 30 days notice. No cancellation fees apply.</p>"
+            "answer": "<p>Glow Club memberships can be cancelled any time with 30 days' notice. No cancellation fees apply.</p>"
           }
         },
         "faq_4": {
@@ -119,6 +168,7 @@
     "main",
     "packages",
     "cta_band",
+    "memberships",
     "package_faq"
   ]
 }
