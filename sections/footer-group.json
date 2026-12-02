@@ -9,24 +9,21 @@
           "type": "menu",
           "settings": {
             "heading": "Treatments",
-            "menu": "",
-            "fallback_links": "Facials:/collections/facials\nInjectables:/collections/injectables\nLaser:/collections/laser\nBody:/collections/body"
+            "fallback_links": "Facials:/collections/treatments\nInjectables:/collections/treatments\nLaser:/collections/treatments\nBody:/collections/treatments"
           }
         },
         "shop_menu": {
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "menu": "",
-            "fallback_links": "Best sellers:/collections/best-sellers\nSkincare sets:/collections/skincare-sets\nGift cards:/products/gift-card\nMemberships:/pages/packages"
+            "fallback_links": "Best sellers:/collections/shop\nSkincare sets:/collections/shop\nGift cards:/collections/shop\nMemberships:/pages/packages"
           }
         },
         "visit_menu": {
           "type": "menu",
           "settings": {
             "heading": "Visit",
-            "menu": "",
-            "fallback_links": "Locations:/pages/locations\nBook online:/pages/booking\nFAQ:/pages/faq\nContact:/pages/contact"
+            "fallback_links": "Locations:/pages/locations\nBook online:/pages/book\nFAQ:/pages/faq\nContact:/pages/contact\nOur team:/pages/the-team"
           }
         }
       },
