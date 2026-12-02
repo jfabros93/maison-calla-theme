@@ -13,12 +13,23 @@
     gap: var(--spacing-10);
   }
   
-  @media (min-width: 1024px) {
-    .faq__grid {
+  .faq__grid--two-column {
+    @media (min-width: 1024px) {
       grid-template-columns: 440px 1fr;
       gap: var(--spacing-10);
       padding-top: var(--spacing-16);
     }
+  }
+  
+  .faq__grid--stacked {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .faq__grid--stacked .faq__header {
+    text-align: center;
+    align-items: center;
+    margin-bottom: var(--spacing-8);
   }
   
   .faq__header {
@@ -125,7 +136,7 @@
 
 <section class="faq section">
   <div class="container">
-    <div class="faq__grid">
+    <div class="faq__grid faq__grid--{{ section.settings.layout | default: 'two_column' }}">
       <div class="faq__header">
         {%- if section.settings.eyebrow != blank -%}
           <div class="faq__eyebrow">
@@ -225,6 +236,22 @@
 {
   "name": "FAQ",
   "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "two_column",
+          "label": "Two Column"
+        },
+        {
+          "value": "stacked",
+          "label": "Stacked"
+        }
+      ],
+      "default": "two_column"
+    },
     {
       "type": "text",
       "id": "eyebrow",
