@@ -72,11 +72,25 @@
     gap: var(--spacing-lg);
   }
   
+  @media (max-width: 767px) {
+    .product-retail__info {
+      padding-bottom: 100px;
+    }
+  }
+  
   .product-retail__title {
     font-size: 44px;
     font-weight: 600;
     letter-spacing: -0.03em;
     margin-bottom: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  @media (max-width: 480px) {
+    .product-retail__title {
+      font-size: 32px;
+    }
   }
   
   .product-retail__price {
@@ -278,33 +292,78 @@
 
 <div class="product-retail">
   <div class="container">
+    <nav class="product-retail__breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span> / </span>
+      <a href="{{ collections['shop'].url | default: '/collections/shop' }}">Shop</a>
+      <span> / </span>
+      <span>{{ product.title }}</span>
+    </nav>
+    
     <div class="product-retail__grid">
       <!-- Gallery Card -->
-      <div class="product-media-card">
-        <div class="product-media-card__circle">
-          {%- if product.featured_media -%}
-            <img
-              id="product-featured-image"
-              src="{{ product.featured_media | image_url: width: 600 }}"
-              alt="{{ product.featured_media.alt | escape }}"
-              class="product-media-card__image"
-              width="600"
-              height="600"
-              loading="eager"
-              fetchpriority="high"
-            >
-          {%- else -%}
-            <img
-              src="{{ 'mc-product-01.jpg' | asset_url }}"
-              alt="{{ product.title | escape }}, Maison Calla concept"
-              class="product-media-card__image"
-              width="1600"
-              height="1600"
-              loading="eager"
-              fetchpriority="high"
-            >
-          {%- endif -%}
+      <div>
+        <div class="product-media-card">
+          <div class="product-media-card__circle">
+            {%- if product.featured_media -%}
+              <img
+                id="product-featured-image"
+                src="{{ product.featured_media | image_url: width: 600 }}"
+                alt="{{ product.featured_media.alt | escape }}"
+                class="product-media-card__image"
+                width="600"
+                height="600"
+                loading="eager"
+                fetchpriority="high"
+              >
+            {%- else -%}
+              <img
+                src="{{ 'mc-product-01.jpg' | asset_url }}"
+                alt="{{ product.title | escape }}, Maison Calla concept"
+                class="product-media-card__image"
+                width="1600"
+                height="1600"
+                loading="eager"
+                fetchpriority="high"
+              >
+            {%- endif -%}
+          </div>
+          
+          <!-- Attribute Icons -->
+          <div class="product-media-card__attributes">
+            <div class="attribute-icon">
+              <div class="attribute-icon__circle">🌱</div>
+              <div class="attribute-icon__label">Vegan</div>
+            </div>
+            <div class="attribute-icon">
+              <div class="attribute-icon__circle">🚫</div>
+              <div class="attribute-icon__label">Fragrance free</div>
+            </div>
+            <div class="attribute-icon">
+              <div class="attribute-icon__circle">♻️</div>
+              <div class="attribute-icon__label">Recyclable</div>
+            </div>
+            <div class="attribute-icon">
+              <div class="attribute-icon__circle">✓</div>
+              <div class="attribute-icon__label">Derm tested</div>
+            </div>
+          </div>
         </div>
+        
+        <!-- Gallery Thumbnails -->
+        {%- if product.images.size > 1 -%}
+          <div style="display: flex; gap: 12px; margin-top: 16px; overflow-x: auto;">
+            {%- for image in product.images limit: 4 -%}
+              <button 
+                type="button"
+                style="flex: 0 0 80px; height: 80px; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid {% if forloop.first %}var(--color-sage){% else %}var(--color-line){% endif %}; cursor: pointer; background: none; padding: 0;"
+                onclick="document.getElementById('product-featured-image').src = '{{ image | image_url: width: 600 }}'; this.parentElement.querySelectorAll('button').forEach(b => b.style.borderColor = 'var(--color-line)'); this.style.borderColor = 'var(--color-sage)';"
+              >
+                <img src="{{ image | image_url: width: 100 }}" alt="{{ image.alt | default: product.title | escape }}" width="100" height="100" style="width: 100%; height: 100%; object-fit: cover;">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
       </div>
       
       <!-- Product Info -->
