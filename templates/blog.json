@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "description": "Insights on treatments, ingredients, and evidence-based skincare."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
