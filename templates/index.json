@@ -5,7 +5,8 @@
       "settings": {
         "heading": "Smoother texture, more even tone.",
         "subheading": "Fractional laser resurfacing, three sessions four weeks apart. Photographed in the same light, no filters.",
-        "button_label": "Book a consultation"
+        "button_label": "Book a consultation",
+        "button_link": "/pages/book"
       }
     },
     "split_hero": {
@@ -43,7 +44,9 @@
         "heading": "Skin that looks like you, just well rested.",
         "subheading": "Evidence-based treatments delivered by licensed medical providers in a space that feels like a sanctuary.",
         "primary_button_label": "Book a consultation",
+        "primary_button_link": "/pages/book",
         "secondary_button_label": "Explore treatments",
+        "secondary_button_link": "/collections/treatments",
         "stat_1_value": "4.9",
         "stat_1_label": "Rating",
         "stat_2_value": "12",
@@ -52,7 +55,8 @@
         "stat_3_label": "Bay Area studios",
         "availability_label": "Next available",
         "availability_time": "Today, 3:30 PM",
-        "availability_button": "Reserve"
+        "availability_button": "Reserve",
+        "availability_link": "/pages/book"
       }
     },
     "filterable_treatments": {
@@ -61,40 +65,35 @@
         "filter_1": {
           "type": "filter",
           "settings": {
-            "category": "Facials"
+            "category": "facials"
           }
         },
         "filter_2": {
           "type": "filter",
           "settings": {
-            "category": "Injectables"
+            "category": "injectables"
           }
         },
         "filter_3": {
           "type": "filter",
           "settings": {
-            "category": "Laser"
-          }
-        },
-        "filter_4": {
-          "type": "filter",
-          "settings": {
-            "category": "Body"
+            "category": "laser"
           }
         }
       },
       "block_order": [
         "filter_1",
         "filter_2",
-        "filter_3",
-        "filter_4"
+        "filter_3"
       ],
       "settings": {
         "eyebrow": "Treatments",
         "heading": "Results-driven care, matched to your skin.",
         "products_to_show": 6,
         "enable_filters": true,
-        "view_all_label": "View all treatments"
+        "view_all_label": "View all treatments",
+        "collection": "treatments",
+        "view_all_link": "/collections/treatments"
       }
     },
     "trust_row": {
@@ -120,8 +119,8 @@
           "type": "item",
           "settings": {
             "show_icon": true,
-            "title": "15+ Years",
-            "description": "Combined expertise in aesthetics"
+            "title": "Medical director on site",
+            "description": "Protocols reviewed by our director"
           }
         },
         "trust_4": {
@@ -153,6 +152,7 @@
             "description": "Perfect for maintaining healthy, glowing skin with consistent care.",
             "features": "1 signature facial per month\n10% off all retail products\nPriority booking\nBirthday treatment",
             "button_label": "Learn more",
+            "button_link": "/pages/packages",
             "featured": false
           }
         },
@@ -165,6 +165,7 @@
             "description": "Our most popular membership for comprehensive skincare and exclusive perks.",
             "features": "2 treatments per month\n15% off all products\nFree add-on with each visit\nPriority booking\nMember-only events",
             "button_label": "Join now",
+            "button_link": "/pages/packages",
             "featured": true
           }
         },
@@ -177,6 +178,7 @@
             "description": "Complete luxury skincare with unlimited access and VIP benefits.",
             "features": "Unlimited monthly facials\n20% off all products & treatments\nComplimentary enhancements\nVIP concierge booking\nExclusive member events",
             "button_label": "Learn more",
+            "button_link": "/pages/packages",
             "featured": false
           }
         }
@@ -195,9 +197,10 @@
       "type": "before-after-slider",
       "settings": {
         "eyebrow": "Results",
-        "heading": "Real results from real clients",
+        "heading": "Results, shown honestly.",
         "treatment": "Hydrafacial + Microneedling",
-        "result": "Smoother texture and refined pores after 3 sessions"
+        "result": "Smoother texture and refined pores after 3 sessions",
+        "button_link": "/collections/treatments"
       }
     },
     "shop_carousel": {
@@ -206,25 +209,25 @@
         "filter_1": {
           "type": "filter",
           "settings": {
-            "category": "Cleansers"
+            "category": "Serums"
           }
         },
         "filter_2": {
           "type": "filter",
           "settings": {
-            "category": "Serums"
+            "category": "Sun care"
           }
         },
         "filter_3": {
           "type": "filter",
           "settings": {
-            "category": "Moisturizers"
+            "category": "Cleansers"
           }
         },
         "filter_4": {
           "type": "filter",
           "settings": {
-            "category": "SPF"
+            "category": "Aftercare"
           }
         }
       },
@@ -239,7 +242,9 @@
         "heading": "Best-sellers",
         "products_to_show": 6,
         "enable_filters": true,
-        "view_all_label": "Shop all products"
+        "view_all_label": "Shop all products",
+        "collection": "shop",
+        "view_all_link": "/collections/shop"
       }
     },
     "reviews": {
@@ -299,28 +304,41 @@
           "type": "location",
           "settings": {
             "name": "San Francisco",
-            "address": "123 Market Street\nSan Francisco, CA 94103",
-            "link_label": "Get directions"
+            "address": "101 Concept Way\nSan Francisco, CA 94100",
+            "link_label": "Get directions",
+            "link_url": "https://www.google.com/maps/search/?api=1&query=101+Concept+Way%2C+San+Francisco%2C+CA+94100"
           }
         },
         "location_2": {
           "type": "location",
           "settings": {
             "name": "Oakland",
-            "address": "456 Broadway\nOakland, CA 94612",
-            "link_label": "Get directions"
+            "address": "202 Demo Street\nOakland, CA 94600",
+            "link_label": "Get directions",
+            "link_url": "https://www.google.com/maps/search/?api=1&query=202+Demo+Street%2C+Oakland%2C+CA+94600"
+          }
+        },
+        "location_3": {
+          "type": "location",
+          "settings": {
+            "name": "Berkeley",
+            "address": "303 Sample Avenue\nBerkeley, CA 94700",
+            "link_label": "Get directions",
+            "link_url": "https://www.google.com/maps/search/?api=1&query=303+Sample+Avenue%2C+Berkeley%2C+CA+94700"
           }
         }
       },
       "block_order": [
         "location_1",
-        "location_2"
+        "location_2",
+        "location_3"
       ],
       "settings": {
         "eyebrow": "Locations",
         "heading": "Visit us",
         "text": "Three studios across the Bay Area, each designed for your comfort and relaxation.",
-        "button_label": "View all locations"
+        "button_label": "View all locations",
+        "button_link": "/pages/locations"
       }
     }
   },
