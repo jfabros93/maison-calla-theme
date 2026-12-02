@@ -477,30 +477,6 @@
             <span>{{ section.settings.delivery_text }}</span>
           </div>
         {%- endif -%}
-        
-        <!-- Key Ingredients Accordion -->
-        {%- if ingredients != blank -%}
-          <div class="ingredients-section">
-            <details>
-              <summary style="cursor: pointer; font-weight: 600; margin-bottom: var(--spacing-md);">Key Ingredients</summary>
-              <div style="color: var(--color-text-muted); line-height: 1.6;">
-                {{ ingredients }}
-              </div>
-            </details>
-          </div>
-        {%- endif -%}
-        
-        <!-- How to Use Accordion -->
-        {%- if how_to_use != blank -%}
-          <div class="ingredients-section">
-            <details>
-              <summary style="cursor: pointer; font-weight: 600; margin-bottom: var(--spacing-md);">How to Use</summary>
-              <div style="color: var(--color-text-muted); line-height: 1.6;">
-                {{ how_to_use }}
-              </div>
-            </details>
-          </div>
-        {%- endif -%}
       </div>
     </div>
   </div>
