@@ -246,13 +246,13 @@
         
         <div class="split-hero__buttons">
           {%- if section.settings.primary_button_label != blank -%}
-            <a href="{{ section.settings.primary_button_link }}" class="button button--primary" data-book-cta data-cta-type="consult">
+            <a href="{{ section.settings.primary_button_link | default: '/pages/book' }}" class="button button--primary" data-book-cta data-cta-type="consult">
               {{ section.settings.primary_button_label }}
             </a>
           {%- endif -%}
           
           {%- if section.settings.secondary_button_label != blank -%}
-            <a href="{{ section.settings.secondary_button_link }}" class="button button--secondary">
+            <a href="{{ section.settings.secondary_button_link | default: '/collections/treatments' }}" class="button button--secondary">
               {{ section.settings.secondary_button_label }}
             </a>
           {%- endif -%}
@@ -322,7 +322,7 @@
             <div class="split-hero__availability-label">{{ section.settings.availability_label | default: 'Next available' }}</div>
             <div class="split-hero__availability-time">{{ section.settings.availability_time | default: 'Today, 3:30 PM' }}</div>
           </div>
-          <a href="{{ section.settings.availability_link }}" class="button button--compact button--primary split-hero__availability-btn" data-book-cta>
+          <a href="{{ section.settings.availability_link | default: '/pages/book' }}" class="button button--compact button--primary split-hero__availability-btn" data-book-cta>
             {{ section.settings.availability_button | default: 'Reserve' }}
           </a>
         </div>

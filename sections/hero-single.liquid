@@ -122,7 +122,7 @@
             <p>{{ section.settings.subheading }}</p>
           {%- endif -%}
           {%- if section.settings.button_label != blank -%}
-            <a class="button button--primary" href="{{ section.settings.button_link }}" data-book-cta data-cta-type="consult">
+            <a class="button button--primary" href="{{ section.settings.button_link | default: '/pages/book' }}" data-book-cta data-cta-type="consult">
               {{ section.settings.button_label }}
             </a>
           {%- endif -%}

@@ -250,7 +250,7 @@
             {%- endif -%}
             
             {%- if block.settings.button_label != blank -%}
-              <a href="{{ block.settings.button_link }}" class="button{% if block.settings.featured %} button--light{% else %} button--primary{% endif %}" style="width: 100%;">
+              <a href="{{ block.settings.button_link | default: '/pages/packages' }}" class="button{% if block.settings.featured %} button--light{% else %} button--primary{% endif %}" style="width: 100%;">
                 {{ block.settings.button_label }}
               </a>
             {%- endif -%}

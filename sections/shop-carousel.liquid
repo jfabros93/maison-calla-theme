@@ -155,7 +155,7 @@
     
     {%- if section.settings.view_all_label != blank -%}
       <div style="text-align: center; margin-top: var(--spacing-8);">
-        <a href="{{ section.settings.view_all_link }}" class="button button--secondary">
+        <a href="{{ section.settings.view_all_link | default: '/collections/shop' }}" class="button button--secondary">
           {{ section.settings.view_all_label }}
         </a>
       </div>
