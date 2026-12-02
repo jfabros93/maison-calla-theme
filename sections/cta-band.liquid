@@ -1,0 +1,77 @@
+{%- comment -%}
+  CTA Band - Simple full-width call-to-action strip
+{%- endcomment -%}
+
+<style>
+  .cta-band {
+    background-color: var(--color-sage-soft);
+    padding: var(--spacing-6) 0;
+    text-align: center;
+  }
+  
+  .cta-band__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+  
+  @media (min-width: 768px) {
+    .cta-band__content {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+  
+  .cta-band__text {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+</style>
+
+<div class="cta-band">
+  <div class="container">
+    <div class="cta-band__content">
+      {%- if section.settings.text != blank -%}
+        <div class="cta-band__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '/pages/book' }}" class="button button--primary">
+          {{ section.settings.button_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CTA Band",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Ready to get started?"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Book now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Band"
+    }
+  ]
+}
+{% endschema %}
