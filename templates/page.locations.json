@@ -18,7 +18,7 @@
           "settings": {
             "name": "Oakland",
             "address": "202 Demo Street\nOakland, CA 94600",
-            "phone": "(555) 234-5678",
+            "phone": "(510) 555-0102",
             "hours": "Monday - Friday: 9am - 7pm\nSaturday: 10am - 5pm\nSunday: Closed",
             "book_link": "/pages/book"
           }
@@ -28,7 +28,7 @@
           "settings": {
             "name": "Berkeley",
             "address": "303 Sample Avenue\nBerkeley, CA 94700",
-            "phone": "(555) 345-6789",
+            "phone": "(510) 555-0103",
             "hours": "Monday - Friday: 9am - 7pm\nSaturday: 10am - 5pm\nSunday: Closed",
             "book_link": "/pages/book"
           }

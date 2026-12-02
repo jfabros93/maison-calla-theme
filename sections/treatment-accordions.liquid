@@ -207,44 +207,58 @@
       </div>
       
       <div>
-        <div class="treatment-accordions__visit-card">
-          {%- if section.settings.visit_title != blank -%}
-            <h3 class="treatment-accordions__visit-title">{{ section.settings.visit_title }}</h3>
-          {%- endif -%}
-          <div class="treatment-accordions__visit-steps">
-            {%- liquid
-              assign visit_steps_meta = product.metafields.treatment.visit_steps
-              if visit_steps_meta != blank
-                assign step_lines = visit_steps_meta | split: newline
-                assign step_num = 0
-                for step_line in step_lines limit: 4
-                  assign step_parts = step_line | split: '|'
-                  if step_parts.size >= 2
-                    assign step_num = step_num | plus: 1
-                    assign step_title = step_parts[0] | strip
-                    assign step_text = step_parts[1] | strip
-                    if step_title != blank
-                      echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">0' | append: step_num | append: '</div><div class="treatment-accordions__visit-content"><h4>' | append: step_title | append: '</h4><p>' | append: step_text | append: '</p></div></div>'
+        {%- liquid
+          assign visit_steps_meta = product.metafields.treatment.visit_steps
+          assign has_steps = false
+          if visit_steps_meta != blank
+            assign has_steps = true
+          elsif section.settings.step1_title != blank or section.settings.step2_title != blank or section.settings.step3_title != blank or section.settings.step4_title != blank
+            assign has_steps = true
+          endif
+        -%}
+        
+        {%- if has_steps -%}
+          <div class="treatment-accordions__visit-card">
+            {%- if section.settings.visit_title != blank -%}
+              <h3 class="treatment-accordions__visit-title">{{ section.settings.visit_title }}</h3>
+            {%- endif -%}
+            <div class="treatment-accordions__visit-steps">
+              {%- liquid
+                if visit_steps_meta != blank
+                  assign step_lines = visit_steps_meta | newline_to_br | split: '<br />'
+                  assign step_num = 0
+                  for step_line in step_lines limit: 4
+                    assign step_line_stripped = step_line | strip
+                    if step_line_stripped != blank
+                      assign step_parts = step_line_stripped | split: '|'
+                      if step_parts.size >= 2
+                        assign step_num = step_num | plus: 1
+                        assign step_title = step_parts[0] | strip
+                        assign step_text = step_parts[1] | strip
+                        if step_title != blank
+                          echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">0' | append: step_num | append: '</div><div class="treatment-accordions__visit-content"><h4>' | append: step_title | append: '</h4><p>' | append: step_text | append: '</p></div></div>'
+                        endif
+                      endif
                     endif
+                  endfor
+                else
+                  if section.settings.step1_title != blank
+                    echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">01</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step1_title | append: '</h4><p>' | append: section.settings.step1_text | append: '</p></div></div>'
                   endif
-                endfor
-              else
-                if section.settings.step1_title != blank
-                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">01</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step1_title | append: '</h4><p>' | append: section.settings.step1_text | append: '</p></div></div>'
+                  if section.settings.step2_title != blank
+                    echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">02</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step2_title | append: '</h4><p>' | append: section.settings.step2_text | append: '</p></div></div>'
+                  endif
+                  if section.settings.step3_title != blank
+                    echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">03</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step3_title | append: '</h4><p>' | append: section.settings.step3_text | append: '</p></div></div>'
+                  endif
+                  if section.settings.step4_title != blank
+                    echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">04</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step4_title | append: '</h4><p>' | append: section.settings.step4_text | append: '</p></div></div>'
+                  endif
                 endif
-                if section.settings.step2_title != blank
-                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">02</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step2_title | append: '</h4><p>' | append: section.settings.step2_text | append: '</p></div></div>'
-                endif
-                if section.settings.step3_title != blank
-                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">03</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step3_title | append: '</h4><p>' | append: section.settings.step3_text | append: '</p></div></div>'
-                endif
-                if section.settings.step4_title != blank
-                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">04</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step4_title | append: '</h4><p>' | append: section.settings.step4_text | append: '</p></div></div>'
-                endif
-              endif
-            -%}
+              -%}
+            </div>
           </div>
-        </div>
+        {%- endif -%}
       </div>
     </div>
   </div>

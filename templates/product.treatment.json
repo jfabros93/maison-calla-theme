@@ -4,6 +4,7 @@
       "type": "main-product-treatment",
       "settings": {}
     },
+    
     "accordions": {
       "type": "treatment-accordions",
       "blocks": {

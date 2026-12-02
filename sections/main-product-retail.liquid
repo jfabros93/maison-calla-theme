@@ -477,6 +477,12 @@
             <span>{{ section.settings.delivery_text }}</span>
           </div>
         {%- endif -%}
+        
+        {%- comment -%} Quick links to product details {%- endcomment -%}
+        <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid var(--color-line);">
+          <a href="#ingredients" style="font-size: 15px; text-decoration: underline; color: var(--color-text);">Key Ingredients</a>
+          <a href="#how-to" style="font-size: 15px; text-decoration: underline; color: var(--color-text);">How to Use</a>
+        </div>
       </div>
     </div>
   </div>
