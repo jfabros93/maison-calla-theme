@@ -12,10 +12,6 @@
   assign treatment_products = treatments_collection.products
   assign shop_products = products_collection.products
   
-  if product
-    assign treatment_products = treatment_products | where_exp: 'item', 'item.id != product.id'
-  endif
-  
   assign has_treatments = false
   if treatment_products.size > 0
     assign has_treatments = true
@@ -25,29 +21,6 @@
   if shop_products.size > 0
     assign has_products = true
   endif
-  
-  assign total_count = 0
-  assign treatment_count = 0
-  assign product_count = 0
-  
-  if has_treatments
-    if treatment_products.size >= 2
-      assign treatment_count = 2
-    else
-      assign treatment_count = treatment_products.size
-    endif
-  endif
-  
-  if has_products
-    assign remaining_slots = 4 | minus: treatment_count
-    if shop_products.size >= remaining_slots
-      assign product_count = remaining_slots
-    else
-      assign product_count = shop_products.size
-    endif
-  endif
-  
-  assign total_count = treatment_count | plus: product_count
 -%}
 
 {%- if has_treatments == false and has_products == false -%}
@@ -147,15 +120,20 @@
     
     <div class="pairs-well-with__grid">
       {%- if has_treatments -%}
-        {%- for item in treatment_products limit: treatment_count -%}
-          <div class="pairs-well-with__item" data-type="treatments">
-            {% render 'treatment-card', product: item, index: forloop.index %}
-          </div>
+        {%- assign treatment_shown = 0 -%}
+        {%- for item in treatment_products -%}
+          {%- if product.id != item.id and treatment_shown < 2 -%}
+            <div class="pairs-well-with__item" data-type="treatments">
+              {% render 'treatment-card', product: item, index: forloop.index %}
+            </div>
+            {%- assign treatment_shown = treatment_shown | plus: 1 -%}
+          {%- endif -%}
         {%- endfor -%}
       {%- endif -%}
       
       {%- if has_products -%}
-        {%- for item in shop_products limit: product_count -%}
+        {%- assign remaining_slots = 4 | minus: treatment_shown -%}
+        {%- for item in shop_products limit: remaining_slots -%}
           <div class="pairs-well-with__item" data-type="aftercare">
             {% render 'product-card-shop', product: item, index: forloop.index %}
           </div>
