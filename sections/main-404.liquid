@@ -1,0 +1,86 @@
+<style>
+  .error-404 {
+    padding: var(--spacing-16) 0;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  
+  .error-404__card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-10);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+  
+  .error-404__heading {
+    font-size: var(--font-size-h1);
+    margin-bottom: var(--spacing-3);
+  }
+  
+  .error-404__message {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-6);
+  }
+  
+  .error-404__search {
+    margin: var(--spacing-6) 0;
+  }
+  
+  .error-404__search input {
+    width: 100%;
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-body);
+  }
+  
+  .error-404__actions {
+    display: flex;
+    gap: var(--spacing-2);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
+
+<section class="error-404">
+  <div class="container">
+    <div class="error-404__card">
+      <h1 class="error-404__heading">{{ section.settings.heading | default: 'Page not found' }}</h1>
+      <p class="error-404__message">{{ section.settings.message | default: 'The page you were looking for does not exist. Try searching or browse our treatments.' }}</p>
+      
+      <form action="{{ routes.search_url }}" method="get" class="error-404__search">
+        <input type="search" name="q" placeholder="Search treatments and products..." aria-label="Search">
+      </form>
+      
+      <div class="error-404__actions">
+        <a href="/collections/treatments" class="button button--primary">Browse treatments</a>
+        <a href="/pages/book" class="button button--secondary">Book now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Page not found"
+    },
+    {
+      "type": "textarea",
+      "id": "message",
+      "label": "Message",
+      "default": "The page you were looking for does not exist. Try searching or browse our treatments."
+    }
+  ]
+}
+{% endschema %}
