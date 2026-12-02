@@ -54,7 +54,7 @@
   }
 </style>
 
-<section class="product-ingredients section">
+<section class="product-ingredients section" id="ingredients">
   <div class="container">
     <div class="product-ingredients__header">
       {%- if section.settings.eyebrow != blank -%}
@@ -72,18 +72,21 @@
       {%- liquid
         assign ingredients_meta = product.metafields.product.ingredients
         if ingredients_meta != blank
-          assign ingredient_lines = ingredients_meta | split: newline
+          assign ingredient_lines = ingredients_meta | newline_to_br | split: '<br />'
           for ingredient_line in ingredient_lines
-            assign ingredient_parts = ingredient_line | split: '|'
-            if ingredient_parts.size >= 1
-              assign ingredient_name = ingredient_parts[0] | strip
-              assign ingredient_desc = ingredient_parts[1] | default: '' | strip
-              if ingredient_name != blank
-                echo '<div class="ingredient-item"><div class="ingredient-item__name">' | append: ingredient_name | append: '</div>'
-                if ingredient_desc != blank
-                  echo '<div class="ingredient-item__description">' | append: ingredient_desc | append: '</div>'
+            assign ingredient_line_stripped = ingredient_line | strip
+            if ingredient_line_stripped != blank
+              assign ingredient_parts = ingredient_line_stripped | split: '|'
+              if ingredient_parts.size >= 1
+                assign ingredient_name = ingredient_parts[0] | strip
+                assign ingredient_desc = ingredient_parts[1] | default: '' | strip
+                if ingredient_name != blank
+                  echo '<div class="ingredient-item"><div class="ingredient-item__name">' | append: ingredient_name | append: '</div>'
+                  if ingredient_desc != blank
+                    echo '<div class="ingredient-item__description">' | append: ingredient_desc | append: '</div>'
+                  endif
+                  echo '</div>'
                 endif
-                echo '</div>'
               endif
             endif
           endfor

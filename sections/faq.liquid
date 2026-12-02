@@ -175,33 +175,67 @@
       </div>
       
       <div class="faq__list">
-        {%- for block in section.blocks -%}
-          <div class="faq-item{% if forloop.first %} is-open{% endif %}" {{ block.shopify_attributes }}>
-            <button 
-              type="button"
-              class="faq-item__question"
-              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
-              aria-controls="faq-answer-{{ block.id }}"
-            >
-              <span>{{ block.settings.question }}</span>
-              <span class="faq-item__icon">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {%- if forloop.first -%}
-                    <path d="M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  {%- else -%}
-                    <path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  {%- endif -%}
-                </svg>
-              </span>
-            </button>
-            
-            <div id="faq-answer-{{ block.id }}" class="faq-item__answer"{% unless forloop.first %} hidden{% endunless %}>
-              <div class="faq-item__answer-content">
-                {{ block.settings.answer }}
-              </div>
-            </div>
-          </div>
-        {%- endfor -%}
+        {%- liquid
+          assign faq_meta = product.metafields.treatment.faq
+          if faq_meta != blank
+            assign faq_lines = faq_meta | newline_to_br | split: '<br />'
+            assign faq_index = 0
+            for faq_line in faq_lines
+              assign faq_line_stripped = faq_line | strip
+              if faq_line_stripped != blank
+                assign faq_parts = faq_line_stripped | split: '|'
+                if faq_parts.size >= 2
+                  assign faq_index = faq_index | plus: 1
+                  assign faq_question = faq_parts[0] | strip
+                  assign faq_answer = faq_parts[1] | strip
+                  if faq_question != blank and faq_answer != blank
+                    assign is_first = false
+                    if faq_index == 1
+                      assign is_first = true
+                    endif
+                    echo '<div class="faq-item'
+                    if is_first
+                      echo ' is-open'
+                    endif
+                    echo '"><button type="button" class="faq-item__question" aria-expanded="'
+                    if is_first
+                      echo 'true'
+                    else
+                      echo 'false'
+                    endif
+                    echo '" aria-controls="faq-answer-meta-' | append: faq_index | append: '"><span>' | append: faq_question | append: '</span><span class="faq-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">'
+                    if is_first
+                      echo '<path d="M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+                    else
+                      echo '<path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+                    endif
+                    echo '</svg></span></button><div id="faq-answer-meta-' | append: faq_index | append: '" class="faq-item__answer"><div class="faq-item__answer-content">' | append: faq_answer | append: '</div></div></div>'
+                  endif
+                endif
+              endif
+            endfor
+          else
+            for block in section.blocks
+              echo '<div class="faq-item'
+              if forloop.first
+                echo ' is-open'
+              endif
+              echo '" ' | append: block.shopify_attributes | append: '><button type="button" class="faq-item__question" aria-expanded="'
+              if forloop.first
+                echo 'true'
+              else
+                echo 'false'
+              endif
+              echo '" aria-controls="faq-answer-' | append: block.id | append: '"><span>' | append: block.settings.question | append: '</span><span class="faq-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">'
+              if forloop.first
+                echo '<path d="M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+              else
+                echo '<path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+              endif
+              echo '</svg></span></button><div id="faq-answer-' | append: block.id | append: '" class="faq-item__answer"><div class="faq-item__answer-content">' | append: block.settings.answer | append: '</div></div></div>'
+            endfor
+          endif
+        -%}
       </div>
     </div>
   </div>
@@ -212,18 +246,17 @@
     const faqTriggers = document.querySelectorAll('.faq-item__question');
     
     faqTriggers.forEach(function(trigger) {
+      // Prevent double-binding
+      if (trigger.dataset.faqBound) return;
+      trigger.dataset.faqBound = 'true';
+      
       trigger.addEventListener('click', function() {
         const item = this.closest('.faq-item');
-        const content = document.getElementById(this.getAttribute('aria-controls'));
         const isOpen = this.getAttribute('aria-expanded') === 'true';
         const icon = this.querySelector('.faq-item__icon svg');
         
         this.setAttribute('aria-expanded', !isOpen);
         item.classList.toggle('is-open');
-        
-        if (content) {
-          content.hidden = isOpen;
-        }
         
         // Toggle between plus and minus icons
         if (!isOpen) {

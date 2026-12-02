@@ -6,6 +6,7 @@
         "show_title": true
       }
     },
+    
     "packages": {
       "type": "package-tiles",
       "blocks": {

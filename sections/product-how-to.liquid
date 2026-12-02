@@ -53,7 +53,7 @@
   }
 </style>
 
-<section class="product-how-to section">
+<section class="product-how-to section" id="how-to">
   <div class="container">
     {%- if section.settings.heading != blank -%}
       <h2 class="product-how-to__heading">{{ section.settings.heading }}</h2>
@@ -64,22 +64,25 @@
         assign how_to_meta = product.metafields.product.how_to
         assign colors = 'beige,blush,sage' | split: ','
         if how_to_meta != blank
-          assign how_to_lines = how_to_meta | split: newline
+          assign how_to_lines = how_to_meta | newline_to_br | split: '<br />'
           assign step_index = 0
           for how_to_line in how_to_lines
-            assign how_to_parts = how_to_line | split: '|'
-            if how_to_parts.size >= 1
-              assign step_title = how_to_parts[0] | strip
-              assign step_desc = how_to_parts[1] | default: '' | strip
-              if step_title != blank
-                assign color_index = step_index | modulo: 3
-                assign color = colors[color_index]
-                echo '<div class="how-to-step how-to-step--' | append: color | append: '"><h3 class="how-to-step__title">' | append: step_title | append: '</h3>'
-                if step_desc != blank
-                  echo '<p class="how-to-step__description">' | append: step_desc | append: '</p>'
+            assign how_to_line_stripped = how_to_line | strip
+            if how_to_line_stripped != blank
+              assign how_to_parts = how_to_line_stripped | split: '|'
+              if how_to_parts.size >= 1
+                assign step_title = how_to_parts[0] | strip
+                assign step_desc = how_to_parts[1] | default: '' | strip
+                if step_title != blank
+                  assign color_index = step_index | modulo: 3
+                  assign color = colors[color_index]
+                  echo '<div class="how-to-step how-to-step--' | append: color | append: '"><h3 class="how-to-step__title">' | append: step_title | append: '</h3>'
+                  if step_desc != blank
+                    echo '<p class="how-to-step__description">' | append: step_desc | append: '</p>'
+                  endif
+                  echo '</div>'
+                  assign step_index = step_index | plus: 1
                 endif
-                echo '</div>'
-                assign step_index = step_index | plus: 1
               endif
             endif
           endfor
