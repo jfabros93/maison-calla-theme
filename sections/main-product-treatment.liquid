@@ -595,13 +595,16 @@
           <div class="treatment-pdp__meta-chips">
             {%- assign duration = product.metafields.treatment.duration | default: '60 min' -%}
             <span class="chip">{{ duration }}</span>
-            {%- assign downtime = product.metafields.treatment.downtime | default: 'No downtime' | downcase -%}
-            {%- if downtime == 'none' or downtime == 'no' -%}
-              <span class="chip">No downtime</span>
-            {%- elsif downtime contains 'downtime' -%}
-              <span class="chip">{{ product.metafields.treatment.downtime }}</span>
-            {%- else -%}
-              <span class="chip">{{ product.metafields.treatment.downtime }} downtime</span>
+            {%- assign downtime_raw = product.metafields.treatment.downtime -%}
+            {%- if downtime_raw != blank -%}
+              {%- assign downtime = downtime_raw | downcase -%}
+              {%- if downtime == 'none' or downtime == 'no' -%}
+                <span class="chip">No downtime</span>
+              {%- elsif downtime contains 'downtime' -%}
+                <span class="chip">{{ downtime_raw }}</span>
+              {%- else -%}
+                <span class="chip">{{ downtime_raw }} downtime</span>
+              {%- endif -%}
             {%- endif -%}
             {%- assign results = product.metafields.treatment.results | default: 'Immediate glow' -%}
             <span class="chip">{{ results }}</span>

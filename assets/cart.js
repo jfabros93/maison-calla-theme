@@ -176,10 +176,13 @@
     
     html += '</div>';
     
-    // Cart summary
-    html += renderCartSummary('drawer');
-    
     content.innerHTML = html;
+    
+    // Update footer subtotal
+    const footerSubtotal = drawer.querySelector('[data-cart-subtotal]');
+    if (footerSubtotal) {
+      footerSubtotal.textContent = formatMoney(cart.total_price);
+    }
     
     // Re-attach event listeners
     setupQuantityControls();
