@@ -23,6 +23,7 @@
           "type": "menu",
           "settings": {
             "heading": "Visit",
+            "menu": "footer",
             "fallback_links": "Locations:/pages/locations\nBook online:/pages/book\nFAQ:/pages/faq\nContact:/pages/contact\nOur team:/pages/the-team"
           }
         }
@@ -35,7 +36,7 @@
       "settings": {
         "cta_text": "Ready when you are",
         "cta_button_text": "Book a treatment",
-        "cta_button_link": "/pages/booking",
+        "cta_button_link": "/pages/book",
         "newsletter_heading": "Get our emails",
         "legal_text": "Maison Calla. All rights reserved.",
         "instagram_url": "https://instagram.com/maisoncalla"

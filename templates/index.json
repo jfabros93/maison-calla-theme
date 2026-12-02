@@ -284,6 +284,7 @@
     "journal": {
       "type": "journal",
       "settings": {
+        "blog": "news",
         "eyebrow": "Journal",
         "heading": "Latest insights",
         "subheading": "Expert advice and skincare tips from our team",

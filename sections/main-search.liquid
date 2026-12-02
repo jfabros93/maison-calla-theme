@@ -1,0 +1,94 @@
+<style>
+  .search-page {
+    padding: var(--spacing-10) 0;
+  }
+  
+  .search-page__header {
+    margin-bottom: var(--spacing-8);
+  }
+  
+  .search-page__form input {
+    width: 100%;
+    max-width: 600px;
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-body);
+  }
+  
+  .search-page__count {
+    margin: var(--spacing-4) 0;
+    color: var(--color-text-muted);
+  }
+  
+  .search-page__results {
+    display: grid;
+    gap: var(--spacing-4);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+</style>
+
+<div class="search-page">
+  <div class="container">
+    <div class="search-page__header">
+      <form action="{{ routes.search_url }}" method="get" class="search-page__form">
+        <input 
+          type="search" 
+          name="q" 
+          value="{{ search.terms | escape }}" 
+          placeholder="Search treatments, products, and pages..."
+          aria-label="Search"
+          autofocus
+        >
+      </form>
+      
+      {%- if search.performed -%}
+        <p class="search-page__count">
+          {%- if search.results_count > 0 -%}
+            {{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }} for "{{ search.terms }}"
+          {%- else -%}
+            No results for "{{ search.terms }}"
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+    
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <div class="search-page__results">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}
+                {%- if item.type == 'Treatment' -%}
+                  {% render 'treatment-card', product: item %}
+                {%- else -%}
+                  {% render 'product-card-shop', product: item %}
+                {%- endif -%}
+              {%- when 'page' -%}
+                <div class="card">
+                  <div class="card__content">
+                    <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                    <p>{{ item.content | strip_html | truncate: 120 }}</p>
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- else -%}
+        <div class="search-page__empty">
+          <p>Try browsing our <a href="/collections/treatments">treatments</a> or <a href="/collections/shop">shop</a>.</p>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

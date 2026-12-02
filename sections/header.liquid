@@ -337,6 +337,7 @@
             <a href="/pages/packages" class="header__nav-link{% if request.path == '/pages/packages' %} active{% endif %}">Memberships</a>
             <a href="{{ routes.collections_url }}/all" class="header__nav-link{% if request.path contains '/collections/' %} active{% endif %}">Shop</a>
             <a href="/pages/locations" class="header__nav-link{% if request.path contains '/pages/location' %} active{% endif %}">Locations</a>
+            <a href="/pages/the-team" class="header__nav-link{% if request.path == '/pages/the-team' %} active{% endif %}">Team</a>
           {%- else -%}
             {%- for link in section.settings.menu.links -%}
               <a 
@@ -448,6 +449,7 @@
       <a href="/pages/packages" class="mobile-menu__link">Memberships</a>
       <a href="{{ routes.collections_url }}/all" class="mobile-menu__link">Shop</a>
       <a href="/pages/locations" class="mobile-menu__link">Locations</a>
+      <a href="/pages/the-team" class="mobile-menu__link">Team</a>
     {%- else -%}
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}" class="mobile-menu__link">
