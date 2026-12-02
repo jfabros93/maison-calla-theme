@@ -49,14 +49,31 @@
       "blocks": {
         "image_pair_1": {
           "type": "image_pair",
-          "settings": {}
+          "settings": {
+            "caption": "Session 1 · Day 14"
+          }
+        },
+        "image_pair_2": {
+          "type": "image_pair",
+          "settings": {
+            "caption": "Session 2 · Day 21"
+          }
+        },
+        "image_pair_3": {
+          "type": "image_pair",
+          "settings": {
+            "caption": "Session 3 · Day 28"
+          }
         }
       },
       "block_order": [
-        "image_pair_1"
+        "image_pair_1",
+        "image_pair_2",
+        "image_pair_3"
       ],
       "settings": {
-        "heading": "Before & After"
+        "heading": "After one [product].",
+        "disclaimer": "Results may vary"
       }
     },
     "pairs_well_with": {
