@@ -79,11 +79,8 @@
     "pairs_well_with": {
       "type": "pairs-well-with",
       "settings": {
-        "heading": "Pairs well with",
-        "show_treatments": true,
-        "treatments_title": "Add-on treatments",
-        "show_products": true,
-        "products_title": "Aftercare products"
+        "eyebrow": "• PAIR IT WITH",
+        "heading": "Add-ons and aftercare."
       }
     },
     "faq": {
