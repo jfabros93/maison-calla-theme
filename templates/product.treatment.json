@@ -11,28 +11,32 @@
           "type": "accordion",
           "settings": {
             "title": "What to expect",
-            "content": "<p>This treatment provides deep cleansing and intense hydration. You'll experience a refreshing sensation as we cleanse, exfoliate, and infuse your skin with nourishing serums. The process is gentle and relaxing, with no discomfort.</p>"
+            "meta_key": "what_to_expect",
+            "content": "<p>Your provider will walk you through what to expect at your visit.</p>"
           }
         },
         "accordion_2": {
           "type": "accordion",
           "settings": {
             "title": "Who it's for",
-            "content": "<p>Ideal for all skin types, especially those looking to improve texture, tone, and hydration. Perfect for anyone seeking a radiant, healthy glow without downtime.</p>"
+            "meta_key": "whos_for",
+            "content": "<p>Your provider will help determine if this treatment is right for your skin goals.</p>"
           }
         },
         "accordion_3": {
           "type": "accordion",
           "settings": {
             "title": "Before & after care",
-            "content": "<p>Before: Arrive with clean skin, free of makeup. Avoid harsh exfoliants 24 hours before your appointment.</p><p>After: Stay well-hydrated, use sunscreen daily, and avoid intense heat or vigorous exercise for 24-48 hours. Continue your regular skincare routine with gentle products.</p>"
+            "meta_key": "care",
+            "content": "<p>Your provider will give you specific guidance on how to prepare and care for your skin.</p>"
           }
         },
         "accordion_4": {
           "type": "accordion",
           "settings": {
             "title": "Contraindications",
-            "content": "<p>This treatment is not recommended if you are pregnant, nursing, or have active skin infections, open wounds, or severe rosacea. Please inform your provider of any allergies, medical conditions, or medications.</p>"
+            "meta_key": "contraindications",
+            "content": "<p>Please inform your provider of any allergies, medical conditions, or medications during your consultation.</p>"
           }
         }
       },
@@ -90,28 +94,28 @@
           "type": "faq_item",
           "settings": {
             "question": "How often should I get this treatment?",
-            "answer": "<p>For optimal results, we recommend monthly treatments. Your provider will create a personalized plan based on your skin goals.</p>"
+            "answer": "<p>Frequency is set by your provider based on your skin goals and the specific treatment. Your provider will create a personalized schedule during your consultation.</p>"
           }
         },
         "faq_2": {
           "type": "faq_item",
           "settings": {
             "question": "Will I see results immediately?",
-            "answer": "<p>Many clients notice an immediate glow and improved texture. Results continue to improve over the following days as your skin continues to benefit from the treatment.</p>"
+            "answer": "<p>Results vary by treatment type and individual skin. Some treatments show immediate improvement, while others develop over time. Your provider will set realistic expectations during your consultation.</p>"
           }
         },
         "faq_3": {
           "type": "faq_item",
           "settings": {
             "question": "Can I wear makeup after?",
-            "answer": "<p>We recommend waiting at least 4-6 hours before applying makeup to allow your skin to fully absorb the benefits of the treatment.</p>"
+            "answer": "<p>Post-treatment care varies by treatment type. Your provider will give you specific guidance on when you can resume wearing makeup and your regular skincare routine.</p>"
           }
         },
         "faq_4": {
           "type": "faq_item",
           "settings": {
             "question": "Is there any downtime?",
-            "answer": "<p>No downtime is required. You may experience mild redness that typically subsides within an hour. You can return to your normal activities immediately.</p>"
+            "answer": "<p>Downtime depends on the specific treatment. Some require no downtime, while others may need a few days of recovery. Your provider will explain what to expect during your consultation.</p>"
           }
         }
       },

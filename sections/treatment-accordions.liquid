@@ -185,10 +185,20 @@
                 </button>
                 <div 
                   class="accordion__content" 
-                  id="accordion-{{ block.id }}"
+                  id="accordion-{{ block.id }}" 
                   {%- unless forloop.first -%}hidden{%- endunless -%}
                 >
-                  {{ block.settings.content }}
+                  {%- liquid
+                    assign meta_key = block.settings.meta_key | default: 'what_to_expect'
+                    assign metafield_value = product.metafields.treatment[meta_key]
+                    if metafield_value != blank
+                      echo '<p>'
+                      echo metafield_value | escape | newline_to_br
+                      echo '</p>'
+                    else
+                      echo block.settings.content
+                    endif
+                  -%}
                 </div>
               </div>
             {%- endif -%}
@@ -202,42 +212,37 @@
             <h3 class="treatment-accordions__visit-title">{{ section.settings.visit_title }}</h3>
           {%- endif -%}
           <div class="treatment-accordions__visit-steps">
-            {%- if section.settings.step1_title != blank -%}
-              <div class="treatment-accordions__visit-step">
-                <div class="treatment-accordions__visit-number">01</div>
-                <div class="treatment-accordions__visit-content">
-                  <h4>{{ section.settings.step1_title }}</h4>
-                  <p>{{ section.settings.step1_text }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-            {%- if section.settings.step2_title != blank -%}
-              <div class="treatment-accordions__visit-step">
-                <div class="treatment-accordions__visit-number">02</div>
-                <div class="treatment-accordions__visit-content">
-                  <h4>{{ section.settings.step2_title }}</h4>
-                  <p>{{ section.settings.step2_text }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-            {%- if section.settings.step3_title != blank -%}
-              <div class="treatment-accordions__visit-step">
-                <div class="treatment-accordions__visit-number">03</div>
-                <div class="treatment-accordions__visit-content">
-                  <h4>{{ section.settings.step3_title }}</h4>
-                  <p>{{ section.settings.step3_text }}</p>
-                </div>
-              </div>
-            {%- endif -%}
-            {%- if section.settings.step4_title != blank -%}
-              <div class="treatment-accordions__visit-step">
-                <div class="treatment-accordions__visit-number">04</div>
-                <div class="treatment-accordions__visit-content">
-                  <h4>{{ section.settings.step4_title }}</h4>
-                  <p>{{ section.settings.step4_text }}</p>
-                </div>
-              </div>
-            {%- endif -%}
+            {%- liquid
+              assign visit_steps_meta = product.metafields.treatment.visit_steps
+              if visit_steps_meta != blank
+                assign step_lines = visit_steps_meta | split: newline
+                assign step_num = 0
+                for step_line in step_lines limit: 4
+                  assign step_parts = step_line | split: '|'
+                  if step_parts.size >= 2
+                    assign step_num = step_num | plus: 1
+                    assign step_title = step_parts[0] | strip
+                    assign step_text = step_parts[1] | strip
+                    if step_title != blank
+                      echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">0' | append: step_num | append: '</div><div class="treatment-accordions__visit-content"><h4>' | append: step_title | append: '</h4><p>' | append: step_text | append: '</p></div></div>'
+                    endif
+                  endif
+                endfor
+              else
+                if section.settings.step1_title != blank
+                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">01</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step1_title | append: '</h4><p>' | append: section.settings.step1_text | append: '</p></div></div>'
+                endif
+                if section.settings.step2_title != blank
+                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">02</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step2_title | append: '</h4><p>' | append: section.settings.step2_text | append: '</p></div></div>'
+                endif
+                if section.settings.step3_title != blank
+                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">03</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step3_title | append: '</h4><p>' | append: section.settings.step3_text | append: '</p></div></div>'
+                endif
+                if section.settings.step4_title != blank
+                  echo '<div class="treatment-accordions__visit-step"><div class="treatment-accordions__visit-number">04</div><div class="treatment-accordions__visit-content"><h4>' | append: section.settings.step4_title | append: '</h4><p>' | append: section.settings.step4_text | append: '</p></div></div>'
+                endif
+              endif
+            -%}
           </div>
         </div>
       </div>
@@ -303,49 +308,49 @@
       "type": "text",
       "id": "step1_title",
       "label": "Step 1 Title",
-      "default": "Skin analysis"
+      "default": "Consultation"
     },
     {
       "type": "textarea",
       "id": "step1_text",
       "label": "Step 1 Text",
-      "default": "Your provider maps concerns and adjusts the protocol."
+      "default": "Your provider reviews your concerns and customizes the protocol."
     },
     {
       "type": "text",
       "id": "step2_title",
       "label": "Step 2 Title",
-      "default": "Cleanse + extract"
+      "default": "Prepare"
     },
     {
       "type": "textarea",
       "id": "step2_text",
       "label": "Step 2 Text",
-      "default": "Double cleanse and painless vortex extraction."
+      "default": "We prepare your skin for the treatment."
     },
     {
       "type": "text",
       "id": "step3_title",
       "label": "Step 3 Title",
-      "default": "Infuse"
+      "default": "Treatment"
     },
     {
       "type": "textarea",
       "id": "step3_text",
       "label": "Step 3 Text",
-      "default": "Peptides and hyaluronic acid pushed deep into skin."
+      "default": "Your provider performs the treatment according to your plan."
     },
     {
       "type": "text",
       "id": "step4_title",
       "label": "Step 4 Title",
-      "default": "Protect"
+      "default": "Aftercare"
     },
     {
       "type": "textarea",
       "id": "step4_text",
       "label": "Step 4 Text",
-      "default": "LED, mineral SPF and an aftercare plan to take home."
+      "default": "We provide guidance on how to care for your skin at home."
     }
   ],
   "blocks": [
@@ -360,10 +365,22 @@
           "default": "What to expect"
         },
         {
+          "type": "select",
+          "id": "meta_key",
+          "label": "Metafield Key",
+          "options": [
+            { "value": "what_to_expect", "label": "What to expect" },
+            { "value": "whos_for", "label": "Who it's for" },
+            { "value": "care", "label": "Before & after care" },
+            { "value": "contraindications", "label": "Contraindications" }
+          ],
+          "default": "what_to_expect"
+        },
+        {
           "type": "richtext",
           "id": "content",
-          "label": "Content",
-          "default": "<p>This treatment provides deep cleansing and hydration, leaving your skin refreshed and glowing.</p>"
+          "label": "Content (fallback when metafield is empty)",
+          "default": "<p>Your provider will walk you through what to expect at your visit.</p>"
         }
       ]
     }

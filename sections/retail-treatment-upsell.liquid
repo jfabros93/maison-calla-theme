@@ -138,7 +138,14 @@
               
               <div class="treatment-upsell-card__meta">
                 <span class="chip chip--outlined">{{ duration }}</span>
-                <span class="chip chip--outlined">{{ downtime }} downtime</span>
+                {%- assign downtime_lower = downtime | downcase -%}
+                {%- if downtime_lower == 'none' or downtime_lower == 'no' -%}
+                  <span class="chip chip--outlined">No downtime</span>
+                {%- elsif downtime contains 'downtime' -%}
+                  <span class="chip chip--outlined">{{ downtime }}</span>
+                {%- else -%}
+                  <span class="chip chip--outlined">{{ downtime }} downtime</span>
+                {%- endif -%}
               </div>
               
               <div class="treatment-upsell-card__price">

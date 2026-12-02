@@ -8,10 +8,34 @@
     },
     "ingredients": {
       "type": "product-ingredients",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycerin",
+            "description": "Hydrating humectant that draws moisture into skin"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Panthenol",
+            "description": "Calming and moisturizing provitamin B5"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Squalane",
+            "description": "Lightweight emollient that mimics skin's natural oils"
+          }
+        }
+      },
+      "block_order": ["ingredient_1", "ingredient_2", "ingredient_3"],
       "settings": {
         "eyebrow": "Ingredients",
-        "heading": "Short ingredient list. Nothing you need to google.",
-        "description": "Every formula on our shelf is built for real medical-grade efficacy by our science team. Expect visible results, nothing unnecessary."
+        "heading": "What's inside",
+        "description": "A short, plain-language list of the key ingredients."
       }
     },
     "how_to": {
@@ -23,22 +47,22 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "AM + PM",
-            "description": "Apply 3-5 drops to clean, damp skin. Use it twice a day for stronger results."
+            "title": "Apply",
+            "description": "Apply to clean skin as directed on the product."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Layer",
-            "description": "Follow with moisturizer, then SPF during the day. Locks everything in."
+            "description": "Follow with moisturizer, then SPF during the day."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "After treatments",
-            "description": "Use this post-facial to amplify hydration and calm redness. Pairs perfectly."
+            "description": "Use post-treatment to support your skin's recovery."
           }
         }
       },

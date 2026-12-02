@@ -68,16 +68,32 @@
       {%- endif -%}
     </div>
     
-    {%- if section.blocks.size > 0 -%}
-      <div class="product-ingredients__list">
-        {%- for block in section.blocks -%}
-          <div class="ingredient-item" {{ block.shopify_attributes }}>
-            <div class="ingredient-item__name">{{ block.settings.name }}</div>
-            <div class="ingredient-item__description">{{ block.settings.description }}</div>
-          </div>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
+    <div class="product-ingredients__list">
+      {%- liquid
+        assign ingredients_meta = product.metafields.product.ingredients
+        if ingredients_meta != blank
+          assign ingredient_lines = ingredients_meta | split: newline
+          for ingredient_line in ingredient_lines
+            assign ingredient_parts = ingredient_line | split: '|'
+            if ingredient_parts.size >= 1
+              assign ingredient_name = ingredient_parts[0] | strip
+              assign ingredient_desc = ingredient_parts[1] | default: '' | strip
+              if ingredient_name != blank
+                echo '<div class="ingredient-item"><div class="ingredient-item__name">' | append: ingredient_name | append: '</div>'
+                if ingredient_desc != blank
+                  echo '<div class="ingredient-item__description">' | append: ingredient_desc | append: '</div>'
+                endif
+                echo '</div>'
+              endif
+            endif
+          endfor
+        elsif section.blocks.size > 0
+          for block in section.blocks
+            echo '<div class="ingredient-item" ' | append: block.shopify_attributes | append: '><div class="ingredient-item__name">' | append: block.settings.name | append: '</div><div class="ingredient-item__description">' | append: block.settings.description | append: '</div></div>'
+          endfor
+        endif
+      -%}
+    </div>
   </div>
 </section>
 
@@ -95,13 +111,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Short ingredient list. Nothing you need to google."
+      "default": "What's inside"
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Every formula on our shelf is built for real medical-grade efficacy. Expect visible results, nothing unnecessary."
+      "default": "A short, plain-language list of the key ingredients."
     }
   ],
   "blocks": [

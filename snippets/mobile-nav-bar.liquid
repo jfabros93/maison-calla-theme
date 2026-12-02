@@ -4,6 +4,12 @@
 {%- endcomment -%}
 
 <style>
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: calc(94px + env(safe-area-inset-bottom));
+    }
+  }
+
   .mobile-nav-bar {
     position: fixed;
     bottom: 8px;
