@@ -196,7 +196,7 @@
             <h2 class="footer__cta-text">{{ section.settings.cta_text }}</h2>
           {%- endif -%}
           {%- if section.settings.cta_button_text != blank -%}
-            <a href="{{ section.settings.cta_button_link | default: '/pages/booking' }}" class="button button--primary">
+            <a href="{{ section.settings.cta_button_link | default: '/pages/book' }}" class="button button--primary">
               {{ section.settings.cta_button_text }}
             </a>
           {%- endif -%}

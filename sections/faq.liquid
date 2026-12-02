@@ -149,6 +149,10 @@
           <h2 class="faq__heading">{{ section.settings.heading }}</h2>
         {%- endif -%}
         
+        {%- if section.settings.subheading != blank -%}
+          <p class="faq__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+        
         {%- if section.settings.description != blank -%}
           <p class="faq__description">{{ section.settings.description }}</p>
         {%- endif -%}
@@ -263,6 +267,11 @@
       "id": "heading",
       "label": "Heading",
       "default": "Questions, answered."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
     },
     {
       "type": "textarea",
