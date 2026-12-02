@@ -23,7 +23,14 @@
   
   <div class="treatment-tile__meta">
     <span class="treatment-tile__meta-chip">⏱ {{ duration }}</span>
-    <span class="treatment-tile__meta-chip">{{ downtime }} downtime</span>
+    {%- assign downtime_lower = downtime | downcase -%}
+    {%- if downtime_lower == 'none' or downtime_lower == 'no' -%}
+      <span class="treatment-tile__meta-chip">No downtime</span>
+    {%- elsif downtime contains 'downtime' -%}
+      <span class="treatment-tile__meta-chip">{{ downtime }}</span>
+    {%- else -%}
+      <span class="treatment-tile__meta-chip">{{ downtime }} downtime</span>
+    {%- endif -%}
   </div>
   
   <div class="treatment-tile__price">From ${{ price }}</div>

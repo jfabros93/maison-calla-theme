@@ -130,7 +130,16 @@
       {%- if card_duration != blank -%}
         <span class="chip chip--subtle">{{ card_duration }}</span>
       {%- endif -%}
-      <span class="chip chip--subtle">No downtime</span>
+      {%- if product -%}
+        {%- assign downtime = product.metafields.treatment.downtime | downcase -%}
+        {%- if downtime == blank or downtime == 'none' or downtime == 'no' -%}
+          <span class="chip chip--subtle">No downtime</span>
+        {%- elsif downtime contains 'downtime' -%}
+          <span class="chip chip--subtle">{{ product.metafields.treatment.downtime }}</span>
+        {%- else -%}
+          <span class="chip chip--subtle">{{ product.metafields.treatment.downtime }} downtime</span>
+        {%- endif -%}
+      {%- endif -%}
     </div>
     
     <div class="treatment-card__footer">

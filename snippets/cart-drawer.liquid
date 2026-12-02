@@ -81,11 +81,18 @@
     flex: 1;
     overflow-y: auto;
     padding: var(--spacing-lg);
+    padding-bottom: calc(var(--spacing-lg) + 120px);
   }
   
   .cart-drawer__footer {
     padding: var(--spacing-lg);
     border-top: 1px solid var(--color-line);
+  }
+  
+  @media (max-width: 390px) {
+    .cart-drawer__content {
+      padding-bottom: calc(var(--spacing-lg) + 140px);
+    }
   }
   
   .cart-empty {
@@ -281,9 +288,11 @@
             <span>Subtotal</span>
             <span data-cart-subtotal>{{ cart.total_price | money }}</span>
           </div>
-          <button type="button" class="button button--primary button--full-width" onclick="window.location.href='{{ routes.cart_url }}'">
-            Proceed to checkout
-          </button>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="button button--primary button--full-width">
+              Proceed to checkout
+            </button>
+          </form>
         </div>
       {%- endif -%}
     </div>
