@@ -9,50 +9,55 @@
 
 {%- liquid
   if demo
-    assign card_title = 'Vitamin C Serum'
-    assign card_subtitle = 'Brightening concentrate'
-    assign card_price = 65
-    assign card_size = '30ml'
-    assign card_category = 'Serums'
-    assign card_category_handle = 'serums'
-    assign card_url = '#'
+    assign card_title = 'Advanced Sunscreen SPF 50'
+    assign card_subtitle = 'Mineral sunscreen'
+    assign card_price = 4500
+    assign card_size = '50ml'
+    assign card_category = 'Sun care'
+    assign card_category_handle = 'sun-care'
+    assign card_url = '/products/advanced-sunscreen-spf-50'
     assign card_image = blank
     
     if index == 2
-      assign card_title = 'Hyaluronic Moisturizer'
-      assign card_subtitle = 'Deep hydration cream'
-      assign card_price = 48
-      assign card_size = '50ml'
-      assign card_category = 'Moisturizers'
-      assign card_category_handle = 'moisturizers'
-    elsif index == 3
-      assign card_title = 'Gentle Cleanser'
-      assign card_subtitle = 'pH-balanced formula'
-      assign card_price = 32
-      assign card_size = '150ml'
-      assign card_category = 'Cleansers'
-      assign card_category_handle = 'cleansers'
-    elsif index == 4
-      assign card_title = 'Daily SPF 50'
-      assign card_subtitle = 'Mineral sunscreen'
-      assign card_price = 42
-      assign card_size = '50ml'
-      assign card_category = 'SPF'
-      assign card_category_handle = 'spf'
-    elsif index == 5
-      assign card_title = 'Retinol Night Serum'
-      assign card_subtitle = 'Anti-aging treatment'
-      assign card_price = 78
+      assign card_title = 'Rehydrating Serum'
+      assign card_subtitle = 'Hyaluronic acid complex'
+      assign card_price = 7200
       assign card_size = '30ml'
       assign card_category = 'Serums'
       assign card_category_handle = 'serums'
-    elsif index == 6
-      assign card_title = 'Exfoliating Toner'
-      assign card_subtitle = 'AHA/BHA blend'
-      assign card_price = 38
-      assign card_size = '100ml'
+      assign card_url = '/products/rehydrating-serum'
+    elsif index == 3
+      assign card_title = 'Gentle Daily Cleanser'
+      assign card_subtitle = 'pH-balanced formula'
+      assign card_price = 3800
+      assign card_size = '150ml'
       assign card_category = 'Cleansers'
       assign card_category_handle = 'cleansers'
+      assign card_url = '/products/gentle-daily-cleanser'
+    elsif index == 4
+      assign card_title = 'Advanced Sunscreen SPF 50'
+      assign card_subtitle = 'Mineral sunscreen'
+      assign card_price = 4500
+      assign card_size = '50ml'
+      assign card_category = 'Sun care'
+      assign card_category_handle = 'sun-care'
+      assign card_url = '/products/advanced-sunscreen-spf-50'
+    elsif index == 5
+      assign card_title = 'Rehydrating Serum'
+      assign card_subtitle = 'Hyaluronic acid complex'
+      assign card_price = 7200
+      assign card_size = '30ml'
+      assign card_category = 'Serums'
+      assign card_category_handle = 'serums'
+      assign card_url = '/products/rehydrating-serum'
+    elsif index == 6
+      assign card_title = 'Gentle Daily Cleanser'
+      assign card_subtitle = 'pH-balanced formula'
+      assign card_price = 3800
+      assign card_size = '150ml'
+      assign card_category = 'Cleansers'
+      assign card_category_handle = 'cleansers'
+      assign card_url = '/products/gentle-daily-cleanser'
     endif
   else
     assign card_title = product.title
