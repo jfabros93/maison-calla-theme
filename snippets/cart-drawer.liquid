@@ -240,14 +240,52 @@
     </div>
     
     <div class="cart-drawer__content">
-      <!-- Content populated by cart.js -->
-      <div class="cart-empty">
-        <p>Your cart is empty</p>
-      </div>
+      {%- if cart.item_count == 0 -%}
+        <div class="cart-empty">
+          <p>Your cart is empty</p>
+        </div>
+      {%- else -%}
+        <div class="cart-items">
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-line-item="{{ forloop.index }}">
+              <div class="cart-item__image">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 80 }}" alt="{{ item.title }}" width="80" height="80" loading="lazy">
+                {%- else -%}
+                  <div style="width: 80px; height: 80px; background-color: var(--color-beige);"></div>
+                {%- endif -%}
+              </div>
+              <div class="cart-item__details">
+                <div class="cart-item__title">{{ item.product.title }}</div>
+                {%- if item.variant.title != 'Default Title' -%}
+                  <div class="cart-item__variant">{{ item.variant.title }}</div>
+                {%- endif -%}
+                <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+              </div>
+              <div class="cart-item__quantity">
+                <button type="button" class="quantity-btn" data-decrease data-line="{{ forloop.index }}" aria-label="Decrease quantity">−</button>
+                <input type="number" value="{{ item.quantity }}" min="1" class="quantity-input" data-line="{{ forloop.index }}" aria-label="Quantity">
+                <button type="button" class="quantity-btn" data-increase data-line="{{ forloop.index }}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="cart-item__remove" data-remove data-line="{{ forloop.index }}" aria-label="Remove item">✕</button>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
     
     <div class="cart-drawer__footer">
-      <!-- Summary populated by cart.js -->
+      {%- if cart.item_count > 0 -%}
+        <div class="cart-summary">
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+          </div>
+          <button type="button" class="button button--primary button--full-width" onclick="window.location.href='{{ routes.cart_url }}'">
+            Proceed to checkout
+          </button>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
