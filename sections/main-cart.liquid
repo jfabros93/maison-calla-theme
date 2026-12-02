@@ -292,11 +292,14 @@
         {% if section.settings.aftercare_product != blank or section.settings.gift_card_product != blank or section.settings.membership_product != blank %}
           <div class="cart-upsells">
             {% if section.settings.aftercare_product != blank %}
-              <div class="upsell-card">
-                <h3 class="upsell-card__title">Add aftercare kit</h3>
-                <p class="upsell-card__description">Complete your treatment with professional aftercare products</p>
-                <button type="button" class="button button--compact button--full-width">Add to bag · $45</button>
-              </div>
+              {%- assign aftercare_product = all_products[section.settings.aftercare_product] -%}
+              {%- if aftercare_product != blank -%}
+                <div class="upsell-card">
+                  <h3 class="upsell-card__title">{{ aftercare_product.title }}</h3>
+                  <p class="upsell-card__description">{{ aftercare_product.description | default: 'Complete your treatment with professional aftercare products' | strip_html | truncate: 80 }}</p>
+                  <button type="button" class="button button--compact button--full-width" data-add-to-cart="{{ aftercare_product.selected_or_first_available_variant.id }}">Add to bag · {{ aftercare_product.price | money }}</button>
+                </div>
+              {%- endif -%}
             {% endif %}
             
             {% if section.settings.gift_card_product != blank %}
